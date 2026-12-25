@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Arrow Puzzle – Tap Away | Moply Games</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      background: #fff;
+      color: #0b1a3a;
+      font: 600 15px system-ui, sans-serif;
+      overflow: hidden
+    }
+
+    #app {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      max-width: 900px;
+      margin: auto
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 48px 1fr 48px;
+      align-items: center;
+      padding: 8px 10px 0
+    }
+
+    .rb {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 0;
+      background: #e6eefb;
+      color: #2f7de1;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 6px #0b1a3a22
+    }
+
+    .rb:active {
+      transform: scale(.92)
+    }
+
+    #t {
+      text-align: center;
+      font-size: 17px
+    }
+
+    .sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px
+    }
+
+    .pill {
+      background: #eef1f6;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 14px;
+      min-width: 78px;
+      text-align: center
+    }
+
+    #hearts span {
+      color: #ff3b4f;
+      font-size: 26px;
+      margin: 0 2px;
+      display: inline-block;
+      transition: .3s
+    }
+
+    #hearts span.x {
+      color: #d5d9e0;
+      transform: scale(.75)
+    }
+
+    #stage {
+      flex: 1;
+      position: relative;
+      touch-action: none;
+      overflow: hidden;
+      border-top: 1px solid #eef0f4
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block
+    }
+
+    .a path.l {
+      fill: none;
+      stroke: #0b1a3a;
+      stroke-width: 3.4;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .a path.h {
+      fill: none;
+      stroke: transparent;
+      stroke-width: 14;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      cursor: pointer
+    }
+
+    .a polygon {
+      fill: #0b1a3a
+    }
+
+    .a.hint path.l {
+      stroke: #2f7de1;
+      stroke-width: 4.6
+    }
+
+    .a.hint polygon {
+      fill: #2f7de1
+    }
+
+    .a.blk path.l {
+      stroke: #e5384b
+    }
+
+    .a.blk polygon {
+      fill: #e5384b
+    }
+
+    footer {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px
+    }
+
+    footer .rb {
+      width: 44px;
+      height: 44px
+    }
+
+    #ov {
+      position: fixed;
+      inset: 0;
+      background: #0b1a3a66;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 5
+    }
+
+    #ov>div {
+      background: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      width: min(92vw, 380px);
+      text-align: center;
+      box-shadow: 0 10px 40px #0b1a3a55;
+      max-height: 90vh;
+      overflow: auto
+    }
+
+    h2 {
+      margin: 0 0 8px
+    }
+
+    .b {
+      border: 0;
+      background: #2f7de1;
+      color: #fff;
+      border-radius: 22px;
+      padding: 10px 18px;
+      margin: 4px;
+      font: inherit;
+      cursor: pointer
+    }
+
+    .b.g {
+      background: #e6eefb;
+      color: #2f7de1
+    }
+
+    .b:disabled {
+      opacity: .4
+    }
+
+    input[type=number] {
+      width: 100px;
+      padding: 8px;
+      border: 1px solid #cfd8e6;
+      border-radius: 10px;
+      font: inherit;
+      text-align: center
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+    <header><button class="rb" onclick="snd('btn');menu()" title="Levels">‹</button>
+      <div id="t"></div><button class="rb" onclick="snd('btn');settings()" title="Settings">⚙</button>
+    </header>
+    <div class="sub">
+      <div class="pill" id="cnt"></div>
+      <div id="hearts"></div>
+      <div class="pill" id="df"></div>
+    </div>
+    <div id="stage"><svg id="sv">
+        <g id="v"></g>
+      </svg></div>
+    <footer>
+      <button class="rb" onclick="hint()" title="Hint">?</button>
+      <button class="rb" onclick="undo()" title="Undo">↶</button>
+      <button class="rb" onclick="snd('btn');load(cur,daily)" title="Restart">↻</button>
+      <button class="rb" onclick="zb(1/1.3)" title="Zoom out">−</button>
+      <button class="rb" onclick="snd('btn');fit()" title="Fit / reset zoom">⤢</button>
+      <button class="rb" onclick="zb(1.3)" title="Zoom in">+</button>
+      <button class="rb" onclick="fs()" title="Fullscreen">⛶</button>
+    </footer>
+  </div>
+  <div id="ov"></div>
+  <script src="puzzle.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg', C = 20, $ = i => document.getElementById(i), UNL = location.search.includes('unlock');
+    let S = { best: 0, done: {}, relax: false, snd: true, vol: .6 };
+    try { Object.assign(S, JSON.parse(localStorage.getItem('pixoArrow'))) } catch (e) { }
+    const save = () => { try { localStorage.setItem('pixoArrow', JSON.stringify(S)) } catch (e) { } };
+    let L, occ, alive, hearts, hist, els, cur, daily = false, over = false, tx = 0, ty = 0, sc = 1, ac;
+
+    function snd(k) {
+      if (!S.snd) return;
+      try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state == 'suspended') ac.resume() } catch (e) { return }
+      const T = { tap: [[520, .05, 'sine']], go: [[400, .08, 'triangle'], [700, .12, 'triangle']], bad: [[160, .18, 'sawtooth']], heart: [[300, .1, 'square'], [200, .2, 'square']], hint: [[880, .08, 'sine'], [1100, .1, 'sine']], undo: [[500, .07, 'sine'], [380, .1, 'sine']], win: [[523, .1, 'triangle'], [659, .1, 'triangle'], [784, .1, 'triangle'], [1046, .25, 'triangle']], over: [[300, .2, 'sawtooth'], [220, .2, 'sawtooth'], [150, .4, 'sawtooth']], btn: [[650, .04, 'sine']] }[k];
+      let t = ac.currentTime;
+      T.forEach(([f, d, w]) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = w; o.frequency.value = f; g.gain.setValueAtTime(.25 * S.vol, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d); t += d * .8 });
+    }
+
+    function mk(a) {
+      const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'a'); g.dataset.id = a.id;
+      const p = a.cells.map(([x, y]) => [x * C + C / 2, y * C + C / 2]), d = 'M' + p.map(q => q.join(',')).join('L');
+      const [px, py] = p[p.length - 1], [dx, dy] = a.d;
+      const hd = `${px + dx * 9},${py + dy * 9} ${px - dx * 2 - dy * 5.5},${py - dy * 2 + dx * 5.5} ${px - dx * 2 + dy * 5.5},${py - dy * 2 - dx * 5.5}`;
+      g.innerHTML = `<path class="h" d="${d}"/><path class="l" d="${d}"/><polygon points="${hd}"/>`;
+      return g;
+    }
+    function load(n, d) {
+      cur = Math.max(1, Math.min(10000, n)); daily = !!d; L = PZ.generate(cur);
+      occ = new Int16Array(L.W * L.H).fill(-1); alive = new Set(); hist = []; hearts = 5; over = false; els = {};
+      const v = $('v'); v.innerHTML = '';
+      L.arrows.forEach(a => { alive.add(a.id); a.cells.forEach(([x, y]) => occ[y * L.W + x] = a.id); const g = mk(a); els[a.id] = g; v.appendChild(g) });
+      $('ov').style.display = 'none'; fit(); ui();
+    }
+    function ui() {
+      $('t').textContent = daily ? 'Daily Challenge' : 'Level ' + cur;
+      $('cnt').textContent = '➚ ' + alive.size; $('df').textContent = L.diff;
+      $('hearts').innerHTML = S.relax ? '<small>Relax mode</small>' : [0, 1, 2, 3, 4].map(i => `<span class="${i < hearts ? '' : 'x'}">♥</span>`).join('');
+    }
+    const ap = () => $('v').setAttribute('transform', `translate(${tx} ${ty}) scale(${sc})`);
+    function fit() {
+      const w = $('stage').clientWidth, h = $('stage').clientHeight;
+      $('sv').setAttribute('viewBox', `0 0 ${w} ${h}`);
+      sc = Math.min(w / (L.W * C), h / (L.H * C)) * .94; tx = (w - L.W * C * sc) / 2; ty = (h - L.H * C * sc) / 2; ap();
+    }
+    function zoomAt(f, cx, cy) { const ns = Math.min(10, Math.max(.2, sc * f)); tx = cx - (cx - tx) * ns / sc; ty = cy - (cy - ty) * ns / sc; sc = ns; ap() }
+    function zb(f) { snd('btn'); zoomAt(f, $('stage').clientWidth / 2, $('stage').clientHeight / 2) }
+
+    const blk = a => { for (const q of PZ.ray(L, a)) if (occ[q] >= 0) return occ[q]; return -1 };
+    function exit(a) {
+      /* the arrow slides along its own bent path, straightening out as it leaves */
+      const el = els[a.id], p = a.cells.map(([x, y]) => [x * C + C / 2, y * C + C / 2]), n = PZ.ray(L, a).length, d = a.d;
+      const Lb = (a.cells.length - 1) * C, T = (n + 3) * C + Lb, [hx, hy] = p[p.length - 1];
+      p.push([hx + d[0] * (T + C), hy + d[1] * (T + C)]);
+      const cum = [0]; for (let i = 1; i < p.length; i++)cum.push(cum[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]));
+      const pos = q => { let i = 1; while (i < p.length - 1 && cum[i] < q) i++; const t = (q - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1); return [p[i - 1][0] + (p[i][0] - p[i - 1][0]) * t, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * t] };
+      const pl = el.querySelector('path.l'), hd = el.querySelector('polygon'); el.querySelector('path.h').remove();
+      const dur = 300 + T * 1.4, t0 = performance.now();
+      (function f(now) {
+        const u = Math.min(1, (now - t0) / dur), s = T * Math.pow(u, 1.5);
+        const pts = [pos(s)]; for (let i = 0; i < p.length; i++)if (cum[i] > s && cum[i] < Lb + s) pts.push(p[i]);
+        const h = pos(Lb + s), b = pos(Math.max(s, Lb + s - 5)); pts.push(h);
+        pl.setAttribute('d', 'M' + pts.map(q => q.join(',')).join('L'));
+        let dx = h[0] - b[0], dy = h[1] - b[1]; const m = Math.hypot(dx, dy) || 1; dx /= m; dy /= m;
+        if (m < 1) { dx = d[0]; dy = d[1] }
+        hd.setAttribute('points', `${h[0] + dx * 9},${h[1] + dy * 9} ${h[0] - dx * 2 - dy * 5.5},${h[1] - dy * 2 + dx * 5.5} ${h[0] - dx * 2 + dy * 5.5},${h[1] - dy * 2 - dx * 5.5}`);
+        if (u < 1) requestAnimationFrame(f); else el.remove();
+      })(t0);
+    }
+    function tap(id) {
+      if (over || !alive.has(id)) return;
+      const a = L.arrows[id], b = blk(a);
+      if (b < 0) {
+        hist.push({ id, h: hearts }); alive.delete(id); a.cells.forEach(([x, y]) => occ[y * L.W + x] = -1);
+        snd('go'); exit(a); ui(); if (!alive.size) win();
+      } else {
+        snd('bad');
+        els[id].animate([{ transform: 'translate(0,0)' }, { transform: 'translate(-3px,0)' }, { transform: 'translate(3px,0)' }, { transform: 'translate(0,0)' }], { duration: 220 });
+        const be = els[b]; be.classList.add('blk'); setTimeout(() => be.classList.remove('blk'), 700);
+        if (!S.relax) {
+          hist.push({ id: -1, h: hearts }); hearts--; snd('heart'); ui();
+          if (hearts <= 0) { over = true; snd('over'); setTimeout(gameOver, 500) }
+        }
+      }
+    }
+    function hint() {
+      for (const id of alive) if (blk(L.arrows[id]) < 0) { const e = els[id]; e.classList.add('hint'); setTimeout(() => e.classList.remove('hint'), 1800); snd('hint'); return }
+    }
+    function undo() {
+      if (!hist.length) return;
+      const h = hist.pop(); hearts = h.h; over = false; $('ov').style.display = 'none';
+      if (h.id >= 0) { const a = L.arrows[h.id]; alive.add(a.id); a.cells.forEach(([x, y]) => occ[y * L.W + x] = a.id); const g = mk(a); els[a.id] = g; $('v').appendChild(g) }
+      snd('undo'); ui();
+    }
+    function ov(h) { $('ov').innerHTML = '<div>' + h + '</div>'; $('ov').style.display = 'flex' }
+    const closeOv = () => { snd('btn'); $('ov').style.display = 'none' };
+    function win() {
+      S.done[cur] = 1; if (!daily && cur > S.best) S.best = cur; save(); snd('win');
+      setTimeout(() => ov(`<h2>Level complete! 🎉</h2><p>${Object.keys(S.done).length} levels cleared</p><button class="b" onclick="load(${daily ? S.best + 1 : cur + 1})">Next level</button><button class="b g" onclick="menu()">Levels</button>`), 600);
+    }
+    function gameOver() {
+      ov(`<h2>Game Over</h2><p>You ran out of hearts.</p><button class="b" onclick="load(cur,daily)">Retry</button><button class="b g" onclick="hearts=1;over=false;ui();closeOv()">Continue (1 ♥)</button><br><button class="b g" onclick="S.relax=true;save();load(cur,daily)">Play in Relax Mode</button>`);
+    }
+    function menu() {
+      const nx = Math.min(10000, S.best + 1), J = [[1, 'Very Easy'], [21, 'Easy'], [101, 'Normal'], [301, 'Medium'], [701, 'Hard'], [1501, 'Very Hard'], [3001, 'Expert'], [6001, 'Master']];
+      ov(`<h2>Levels</h2><p>Cleared: ${Object.keys(S.done).length} · Best: ${S.best}</p>
+  <button class="b" onclick="load(${nx})">Continue · Level ${nx}</button><br>
+  <input id="gi" type="number" min="1" max="10000" placeholder="1–10000"><button class="b" onclick="go()">Go</button><br>
+  <button class="b g" onclick="load(1+(Math.floor(Date.now()/864e5)*7919)%10000,true)">Daily challenge</button><p>Difficulty</p>
+  ${J.map(([n, t]) => `<button class="b g" ${n > S.best + 1 && !UNL ? 'disabled' : ''} onclick="load(${n})">${t}</button>`).join('')}<br>
+  <button class="b" onclick="closeOv()">Close</button>`);
+    }
+    function go() { let n = parseInt($('gi').value) || 1; if (!UNL) n = Math.min(n, S.best + 1); load(n) }
+    function settings() {
+      ov(`<h2>Settings</h2>
+  <button class="b g" onclick="S.snd=!S.snd;save();settings()">Sound: ${S.snd ? 'ON' : 'OFF'}</button><br>
+  <label>Volume <input type="range" min="0" max="1" step=".05" value="${S.vol}" oninput="S.vol=+this.value;save();snd('tap')"></label><br>
+  <button class="b g" onclick="S.relax=!S.relax;save();settings();ui()">Relax mode: ${S.relax ? 'ON' : 'OFF'}</button><br>
+  <button class="b g" onclick="fs()">Fullscreen</button><button class="b" onclick="closeOv()">Close</button>`);
+    }
+    function fs() {
+      snd('btn');
+      if (document.fullscreenElement) document.exitFullscreen();
+      else (document.documentElement.requestFullscreen || (() => { })).call(document.documentElement);
+    }
+
+    /* pan / pinch / wheel */
+    const st = $('stage'), P = new Map(); let mv = 0, pd = 0;
+    const d2 = () => { const [a, b] = [...P.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]) || 1 };
+    st.addEventListener('pointerdown', e => { P.set(e.pointerId, [e.clientX, e.clientY]); if (P.size == 1) mv = 0; if (P.size == 2) { pd = d2(); mv = 99 } });
+    st.addEventListener('pointermove', e => {
+      if (!P.has(e.pointerId)) return;
+      const o = P.get(e.pointerId), n = [e.clientX, e.clientY]; P.set(e.pointerId, n);
+      if (P.size == 1) { const dx = n[0] - o[0], dy = n[1] - o[1]; mv += Math.abs(dx) + Math.abs(dy); if (mv > 8) { tx += dx; ty += dy; ap() } }
+      else if (P.size == 2) { const d = d2(), [a, b] = [...P.values()], r = st.getBoundingClientRect(); zoomAt(d / pd, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top); pd = d }
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => st.addEventListener(t, e => P.delete(e.pointerId)));
+    st.addEventListener('click', e => { if (mv > 8) return; const g = e.target.closest('.a'); if (g) tap(+g.dataset.id) });
+    st.addEventListener('wheel', e => { e.preventDefault(); const r = st.getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - r.left, e.clientY - r.top) }, { passive: false });
+    addEventListener('resize', fit);
+    load(Math.min(10000, S.best + 1));
+  </script>
+</body>
+
+</html>

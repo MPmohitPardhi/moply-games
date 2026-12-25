@@ -1,0 +1,14 @@
+{
+    "id": "bridge-builder-3d",
+    "title": "Bridge Builder 3D",
+    "description": "Build a bridge within budget, then watch a vehicle test it in 3D.",
+    "category": "Puzzle",
+    "entry": "game.html",
+    "game": "game.html",
+    "thumbnail": "thumbnail.png",
+    "icon": "icon.png",
+    "preview": [
+        "preview.webm",
+        "preview.mp4"
+    ]
+}

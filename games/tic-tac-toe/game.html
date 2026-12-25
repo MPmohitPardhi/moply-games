@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Tic Tac Toe 2 Player</title>
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:#171717;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;user-select:none}
+body{display:flex;align-items:center;justify-content:center}.wrap{width:min(92vw,92vh - 170px,440px);text-align:center}
+.modes{display:flex;gap:8px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}
+.modes button,.diff button{background:#292929;color:#A3A3A3;border:2px solid transparent;border-radius:8px;padding:7px 14px;font-weight:600;font-size:13px;cursor:pointer}
+.modes button.on,.diff button.on{color:#fff;border-color:#8B5CF6;background:#33304a}
+.diff{display:flex;gap:8px;justify-content:center;margin-bottom:10px}.diff[hidden]{display:none}
+.score{display:flex;justify-content:space-around;margin-bottom:12px}.score div{background:#292929;border-radius:10px;padding:8px 18px;color:#A3A3A3;font-size:12px}.score b{display:block;font-size:22px;color:#fff}
+#status{height:28px;font-weight:600;color:#A78BFA;margin-bottom:8px}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:10px;aspect-ratio:1;width:100%}
+.cell{background:#292929;border:0;border-radius:14px;font-size:clamp(40px,16vw,80px);font-weight:800;line-height:1;padding:0;min-width:0;min-height:0;overflow:hidden;color:#fff;cursor:pointer;transition:background .15s}.cell:hover:not(:disabled){background:#33304a}
+.cell.X{color:#8B5CF6}.cell.O{color:#fbbf24}.cell.win{background:#3b2f63}
+button.r{background:#8B5CF6;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:600;cursor:pointer;font-size:15px;margin-top:14px}</style></head>
+<body><div class="wrap">
+<div class="modes"><button id="mFriend" class="on">👥 Play with Friend</button><button id="mCpu">🤖 Play with Computer</button></div>
+<div class="diff" id="diff" hidden><button id="dEasy">Easy</button><button id="dHard" class="on">Hard</button></div>
+<div class="score"><div id="lx">PLAYER X<b id="sx">0</b></div><div>DRAWS<b id="sd">0</b></div><div id="lo">PLAYER O<b id="so">0</b></div></div>
+<div id="status" aria-live="polite"></div><div id="grid"></div><button class="r" id="next">New round</button></div>
+<script>
+// Tic Tac Toe - play with a friend on the same device, or against the computer.
+const grid=document.getElementById('grid'),st=document.getElementById('status'),$=id=>document.getElementById(id);
+const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+let b,turn,done,sc={X:0,O:0,D:0},starter='X',mode='friend',level='hard',busy=false,timer=null;
+const CPU='O'; // in computer mode: you are X, computer is O
+const name=p=>mode==='cpu'?(p===CPU?'Computer':'You'):'Player '+p;
+function winner(bd){for(const l of lines){if(bd[l[0]]&&bd[l[0]]===bd[l[1]]&&bd[l[0]]===bd[l[2]])return bd[l[0]]}return null}
+function minimax(bd,p,depth){const w=winner(bd);if(w)return w===CPU?10-depth:depth-10;
+ if(bd.every(Boolean))return 0;
+ let best=p===CPU?-99:99;
+ for(let i=0;i<9;i++){if(bd[i])continue;bd[i]=p;const s=minimax(bd,p==='X'?'O':'X',depth+1);bd[i]='';
+  best=p===CPU?Math.max(best,s):Math.min(best,s)}
+ return best}
+function cpuMove(){const free=[];for(let i=0;i<9;i++)if(!b[i])free.push(i);
+ if(level==='easy'&&Math.random()<0.6)return free[Math.floor(Math.random()*free.length)];
+ let bestS=-99,moves=[];
+ for(const i of free){b[i]=CPU;const s=minimax(b,'X',1);b[i]='';
+  if(s>bestS){bestS=s;moves=[i]}else if(s===bestS)moves.push(i)}
+ return moves[Math.floor(Math.random()*moves.length)]}
+function setStatus(){st.textContent=mode==='cpu'?(turn===CPU?"Computer is thinking...":"Your turn"):'Player '+turn+"'s turn"}
+function labels(){$('lx').firstChild.textContent=mode==='cpu'?'YOU (X)':'PLAYER X';$('lo').firstChild.textContent=mode==='cpu'?'COMPUTER (O)':'PLAYER O'}
+function init(){clearTimeout(timer);busy=false;b=Array(9).fill('');turn=starter;done=false;grid.innerHTML='';labels();
+ for(let i=0;i<9;i++){const c=document.createElement('button');c.className='cell';c.setAttribute('aria-label','Cell '+(i+1));c.onclick=()=>{if(mode==='cpu'&&(turn===CPU||busy))return;play(i)};grid.appendChild(c)}
+ setStatus();scoreUI();maybeCpu()}
+function scoreUI(){$('sx').textContent=sc.X;$('so').textContent=sc.O;$('sd').textContent=sc.D}
+function maybeCpu(){if(mode==='cpu'&&!done&&turn===CPU){busy=true;timer=setTimeout(()=>{busy=false;if(!done)play(cpuMove())},500)}}
+function play(i){if(done||b[i])return;b[i]=turn;const c=grid.children[i];c.textContent=turn;c.classList.add(turn);c.disabled=true;
+ const w=winner(b);
+ if(w){done=true;const wl=lines.find(l=>l.every(k=>b[k]===turn));wl.forEach(k=>grid.children[k].classList.add('win'));sc[turn]++;
+  st.textContent=mode==='cpu'?(turn===CPU?'Computer wins!':'You win! 🎉'):'Player '+turn+' wins!'}
+ else if(b.every(Boolean)){done=true;sc.D++;st.textContent="It's a draw!"}
+ else{turn=turn==='X'?'O':'X';setStatus();maybeCpu()}
+ scoreUI()}
+function setMode(m){mode=m;$('mFriend').classList.toggle('on',m==='friend');$('mCpu').classList.toggle('on',m==='cpu');$('diff').hidden=m!=='cpu';
+ sc={X:0,O:0,D:0};starter='X';init()}
+function setLevel(l){level=l;$('dEasy').classList.toggle('on',l==='easy');$('dHard').classList.toggle('on',l==='hard');sc={X:0,O:0,D:0};starter='X';init()}
+$('mFriend').onclick=()=>setMode('friend');$('mCpu').onclick=()=>setMode('cpu');
+$('dEasy').onclick=()=>setLevel('easy');$('dHard').onclick=()=>setLevel('hard');
+$('next').onclick=()=>{starter=starter==='X'?'O':'X';init()};init();
+</script></body></html>

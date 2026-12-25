@@ -1,0 +1,33 @@
+# ---- secrets / private config (never commit) ----
+.env
+.env.*
+*.pem
+*.key
+*.p12
+secrets/
+service-account*.json
+firebase-adminsdk*.json
+.dev.vars
+
+# ---- runtime data of the popularity server (contains device ids) ----
+popularity-data.json
+popularity-data.json.tmp
+server/*.json
+!server/package.json
+
+# ---- local backups / generated output ----
+dist/
+_backup*/
+_old-thumbnails/
+*.bak
+*.bak-*
+*.zip
+
+# ---- dependencies / tooling / OS ----
+node_modules/
+.wrangler/
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

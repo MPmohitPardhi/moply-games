@@ -1,0 +1,23 @@
+{
+  "id": "chess-master",
+  "name": "Master Chess",
+  "category": "Strategy",
+  "description": "Play classic chess against a friend or intelligent computer opponent.",
+  "thumbnail": "games/chess-master/thumbnail.png",
+  "url": "games/chess-master/index.html",
+  "dateAdded": "2026-11-20",
+  "featured": true,
+  "preview": "games/chess-master/preview.webm",
+  "previewMp4": "games/chess-master/preview.mp4",
+  "controls": "Mouse / Touch: click a piece, then a highlighted square",
+  "supportsRestart": true,
+  "recommendedGames": [
+    "ludo",
+    "connect-four",
+    "tic-tac-toe",
+    "water-sort",
+    "memory-match"
+  ],
+  "aspectRatio": "4/3",
+  "original": true
+}

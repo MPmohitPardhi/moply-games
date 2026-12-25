@@ -1,0 +1,24 @@
+{
+  "id": "tile-match-master",
+  "name": "Tile Match Master",
+  "category": "Puzzle",
+  "description": "Match three identical tiles, clear the board and win. 500 levels in 10 chapters, boosters, coins and stars.",
+  "thumbnail": "games/tile-match-master/thumbnail.png",
+  "url": "games/tile-match-master/game.html",
+  "entry": "game.html",
+  "dateAdded": "2026-12-22",
+  "featured": false,
+  "controls": "Tap or click three identical tiles to match and clear them",
+  "supportsRestart": false,
+  "recommendedGames": [
+    "water-sort",
+    "arrow-puzzle",
+    "block-blast",
+    "bubble-blast",
+    "flag-detective"
+  ],
+  "aspectRatio": "16/9",
+  "original": true,
+  "preview": "games/tile-match-master/preview.webm",
+  "previewMp4": "games/tile-match-master/preview.mp4"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "cars-drop",
+  "name": "Cars Drop",
+  "category": "Puzzle",
+  "description": "Drop and merge cute cartoon cars! Match two identical cars to evolve them into bigger, cooler cars. Chain merges for huge combos and reach the Giant Premium Supercar before the container fills up.",
+  "thumbnail": "games/cars-drop/thumbnail.png",
+  "url": "games/cars-drop/index.html",
+  "dateAdded": "2026-11-21",
+  "featured": true,
+  "preview": "games/cars-drop/preview.webm",
+  "previewMp4": "games/cars-drop/preview.mp4",
+  "controls": "Mouse / Touch: move to aim, click or tap to drop",
+  "supportsRestart": true,
+  "recommendedGames": [
+    "watermelon-drop",
+    "puzzle",
+    "block-blast",
+    "water-sort",
+    "car-racing"
+  ],
+  "aspectRatio": "4/3",
+  "original": true
+}

@@ -1,0 +1,38 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$code": {
+        "lobby": {
+          ".read": "auth != null",
+          ".write": "auth != null",
+          ".validate": "newData.hasChildren(['game', 'host', 'max', 'status', 'players']) || !newData.exists()"
+        },
+        "presence": {
+          ".read": "auth != null",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "newData.isBoolean()"
+          }
+        },
+        "actions": {
+          ".read": "auth != null",
+          "$seq": {
+            ".write": "auth != null && !data.exists() && newData.child('u').val() === auth.uid",
+            ".validate": "newData.hasChildren(['t', 's', 'u']) && $seq.matches(/^[0-9]{6}$/)"
+          }
+        }
+      }
+    },
+    "matchmaking": {
+      ".read": "auth != null",
+      "$queue": {
+        "$code": {
+          ".write": "auth != null",
+          ".validate": "newData.isNumber() || !newData.exists()"
+        }
+      }
+    }
+  }
+}

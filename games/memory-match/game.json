@@ -1,0 +1,20 @@
+{
+  "id": "memory-match",
+  "name": "Memory Match",
+  "category": "Casual",
+  "description": "Flip the cards and find all eight matching pairs in as few moves as you can. A relaxing brain workout.",
+  "thumbnail": "thumbnail.png",
+  "entry": "game.html",
+  "dateAdded": "2026-10-15",
+  "featured": false,
+  "popularity": 5400,
+  "controls": "Click or tap cards",
+  "supportsRestart": true,
+  "recommendedGames": [
+    "puzzle",
+    "tic-tac-toe",
+    "connect-four",
+    "water-sort",
+    "arrow-puzzle"
+  ]
+}

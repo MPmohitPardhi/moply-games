@@ -1,0 +1,19 @@
+{
+  "id": "pong",
+  "name": "Pong Classic",
+  "category": "Sports",
+  "description": "Take on the CPU in a modern spin on the original table-tennis game. First to seven points wins.",
+  "thumbnail": "thumbnail.png",
+  "entry": "game.html",
+  "dateAdded": "2026-08-30",
+  "featured": false,
+  "controls": "Mouse / touch / W S or ↑ ↓",
+  "supportsRestart": true,
+  "recommendedGames": [
+    "snake",
+    "tic-tac-toe",
+    "space-shooter",
+    "ninja-dash",
+    "car-racing"
+  ]
+}

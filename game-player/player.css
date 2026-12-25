@@ -1,0 +1,191 @@
+/* =====================================================================
+   Moply Games - central gameplay page (game-player/player.css)  - Version 2
+   ONE square grid (like POKI): left rail | player | right ad + mosaic,
+   tiles under the player, then every other game, category cards, game information.
+   Palette: #4F46E5 #06B6D4 #F97316 #22C55E on #F8FAFC, text #1F2937
+   ===================================================================== */
+body.gp-page {
+  background:
+    radial-gradient(900px 420px at 8% -4%, rgba(6, 182, 212, .20), transparent 70%),
+    radial-gradient(900px 480px at 100% 8%, rgba(79, 70, 229, .16), transparent 70%),
+    linear-gradient(180deg, #E0F2FE 0, #EEF2FF 380px, #F8FAFC 900px);
+  background-attachment: fixed;
+}
+body.gp-page::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .55;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='640' viewBox='0 0 420 640'%3E%3Cpolygon points='0,40 180,120 90,330 0,300' fill='%2306B6D4' fill-opacity='.14'/%3E%3Cpolygon points='0,300 120,420 0,560' fill='%234F46E5' fill-opacity='.12'/%3E%3C/svg%3E") left top / 420px 640px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='640' viewBox='0 0 420 640'%3E%3Cpolygon points='420,60 240,150 330,360 420,330' fill='%234F46E5' fill-opacity='.12'/%3E%3Cpolygon points='420,360 300,470 420,600' fill='%2306B6D4' fill-opacity='.14'/%3E%3C/svg%3E") right top / 420px 640px no-repeat;
+}
+body.gp-page > .gp, body.gp-page > .site-footer { position: relative; z-index: 1; }
+.gp-page .site-footer { margin-top: 10px; }
+
+.gp { --gap: 14px; --cell: 112px; --cols: 12; width: 100%; max-width: 2600px; margin: 0 auto; padding: 18px 16px 34px; }
+.gp > * { min-width: 0; }
+.gp-grid { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); }
+.gp-grid > * { min-width: 0; }
+.gp-rail[hidden], .gp-strip[hidden], .gp-mosaic[hidden] { display: none; }
+
+/* ---------- square tiles (full-bleed square icon, name on hover) ---------- */
+.gp-thumb {
+  position: relative; display: block; overflow: hidden; border-radius: 18px; background: #C7D2FE; isolation: isolate; aspect-ratio: 1;
+  box-shadow: 0 8px 18px -8px rgba(49, 46, 129, .45); transition: transform .22s var(--ease), box-shadow .22s;
+}
+.gp-thumb img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; }
+.gp-thumb:hover, .gp-thumb:focus-visible { transform: translateY(-3px) scale(1.05); z-index: 5; box-shadow: 0 0 0 3px #fff, 0 16px 28px -8px rgba(79, 70, 229, .6); outline: none; }
+.gp-name {
+  position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 22px 8px 8px; text-align: center; color: #fff;
+  font-size: 12px; font-weight: 800; line-height: 1.15; background: linear-gradient(transparent, rgba(30, 27, 75, .88));
+  opacity: 0; transition: opacity .2s; pointer-events: none;
+}
+.gp-thumb:hover .gp-name, .gp-thumb:focus-visible .gp-name { opacity: 1; }
+@media (hover: none) { .gp-name { display: none; } }
+.gp-thumb.is-broken { display: grid; place-items: center; background: linear-gradient(135deg, #4F46E5, #06B6D4); }
+.gp-thumb.is-broken::after { content: attr(data-letter); position: relative; z-index: 2; color: #fff; font-size: 34px; font-weight: 900; }
+.gp-tile--big { border-radius: 24px; }
+.gp-tile--big .gp-name { font-size: 15px; }
+
+/* category cards (white, 2 tiles wide) */
+.gp-cat {
+  display: flex; align-items: center; gap: 12px; padding: 0 16px; background: #fff; border-radius: 18px; color: var(--text);
+  font-weight: 800; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; line-height: 1.25;
+  box-shadow: 0 8px 18px -10px rgba(49, 46, 129, .4); transition: transform .2s var(--ease), box-shadow .2s;
+}
+.gp-cat:hover { transform: translateY(-3px); box-shadow: 0 14px 26px -10px rgba(79, 70, 229, .5); }
+.gp-cat-ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; color: #fff; background: linear-gradient(135deg, #4F46E5, #06B6D4); flex: none; }
+.gp-cat:nth-of-type(3n+2) .gp-cat-ico { background: linear-gradient(135deg, #F97316, #FBBF24); }
+.gp-cat:nth-of-type(3n+3) .gp-cat-ico { background: linear-gradient(135deg, #22C55E, #06B6D4); }
+.gp-cat small { display: block; font-size: 11px; color: var(--muted); letter-spacing: .04em; font-weight: 700; }
+
+/* ---------- player + info bar ---------- */
+.gp-box { display: flex; flex-direction: column; width: 100%; border-radius: 20px; overflow: hidden; box-shadow: 0 18px 40px -14px rgba(49, 46, 129, .45); background: #fff; }
+.gp-stage { position: relative; width: 100%; aspect-ratio: var(--gp-ar); background: #0F172A; overflow: hidden; flex: none; }
+.gp-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #0F172A; }
+.gp-stage:fullscreen, .gp-stage:-webkit-full-screen { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
+.gp-stage:fullscreen iframe, .gp-stage:-webkit-full-screen iframe, .gp-stage.is-fake iframe { inset: 0; left: 0; top: 0; transform: none; width: 100%; height: 100%; }
+.gp-stage.is-fake { position: fixed; inset: 0; z-index: 9999; width: auto; height: auto; aspect-ratio: auto; border-radius: 0; }
+body.gp-fullscreen { overflow: hidden; }
+/* Fallback fullscreen (iPhone/iPad Safari has no element fullscreen): <main class="gp"> is position:relative; z-index:1, which
+   trapped the fixed stage BELOW the site header, so the header covered the "Exit fullscreen" button. Release it while fullscreen. */
+body.gp-fullscreen .gp { z-index: auto; }
+body.gp-fullscreen .bottom-nav { display: none; }
+.gp-exit {
+  position: absolute; z-index: 5; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+  border: 0; border-radius: 999px; background: rgba(15, 23, 42, .78); color: #fff; font-weight: 700; font-size: 13px; backdrop-filter: blur(6px);
+}
+.gp-exit[hidden] { display: none; }
+.gp-bar { display: flex; align-items: center; gap: 14px; padding: 0 18px; height: 76px; flex: none; background: #fff; }
+.gp-bar-icon { width: 50px; height: 50px; border-radius: 12px; object-fit: cover; flex: none; box-shadow: 0 4px 10px rgba(31, 41, 55, .18); background: #E0E7FF; }
+.gp-bar-title { flex: 1; min-width: 0; }
+.gp-bar-title h1 { font-size: clamp(17px, 1.6vw, 22px); font-weight: 800; line-height: 1.15; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gp-by { margin-top: 2px; font-size: 13.5px; color: var(--muted); }
+.gp-by[hidden], .gp-info-by[hidden] { display: none; }
+.gp-actions { display: flex; gap: 8px; flex: none; }
+.gp-act { display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 14px; background: #EEF2FF; color: var(--accent); transition: background .2s, color .2s, transform .2s var(--ease); }
+.gp-act:hover { background: var(--accent); color: #fff; transform: translateY(-2px); }
+.gp-act.is-on { background: var(--accent); color: #fff; }
+.gp-act[hidden] { display: none; }
+.gp-act[data-fav][aria-pressed="true"] { background: #FEE2E2; color: #EF4444; }
+.gp-act[data-fav][aria-pressed="true"] svg { fill: currentColor; }
+.gp-act-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- advertisement placeholders (no ad code runs until AdSense ids are set in assets/js/config.js) ---------- */
+.gp-ad {
+  position: relative; display: grid; place-items: center; width: 100%; overflow: hidden; border-radius: 18px;
+  background: linear-gradient(135deg, rgba(224, 242, 254, .85), rgba(238, 242, 255, .85)); border: 1px dashed #A5B4FC;
+}
+.gp-ad .ad-label { position: absolute; top: 8px; left: 0; right: 0; text-align: center; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #6366F1; opacity: .8; }
+.gp-ad .ad-box { width: 100%; height: 100%; display: grid; place-items: center; }
+.gp-ad--rect { aspect-ratio: 300 / 250; }
+.gp-ad--wide { min-height: 90px; }
+.gp-ad--below { max-width: 970px; margin: 22px auto 0; }
+.gp-ad .ad-box--live { background: transparent; }
+
+/* ---------- information (narrow column, like a game page on POKI) ---------- */
+.gp-info { width: 100%; max-width: 780px; margin: 26px auto 0; background: #fff; border-radius: 24px; padding: 28px 32px 30px; box-shadow: 0 14px 34px -16px rgba(49, 46, 129, .3); border: 1px solid #E8ECFF; }
+.gp-info-head { display: flex; gap: 20px; align-items: flex-start; }
+.gp-info-icon { width: 96px; height: 96px; border-radius: 22px; object-fit: cover; flex: none; box-shadow: 0 10px 22px -8px rgba(49, 46, 129, .5); background: #E0E7FF; }
+.gp-crumbs { display: flex; gap: 6px; align-items: center; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.gp-crumbs a { color: var(--accent); }
+.gp-info-title { margin-top: 4px; font-size: clamp(22px, 2.2vw, 28px); font-weight: 800; letter-spacing: -.01em; }
+.gp-info-by { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.gp-desc { margin-top: 10px; color: var(--ink-body); line-height: 1.65; font-size: 15px; }
+.gp-stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 0; }
+.gp-stats[hidden] { display: none; }
+.gp-stat { display: grid; padding: 8px 18px; border-radius: 14px; background: #EEF2FF; min-width: 92px; }
+.gp-stat b { font-size: 20px; color: var(--accent); }
+.gp-stat span { font-size: 12px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.gp-h { margin: 26px 0 8px; font-size: 19px; font-weight: 800; color: var(--text); }
+.gp-rows { margin: 0; border-top: 1px solid var(--border); }
+.gp-row { display: grid; grid-template-columns: minmax(140px, 200px) 1fr; gap: 16px; padding: 12px 4px; border-bottom: 1px solid var(--border); align-items: center; }
+.gp-row dt { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14px; color: var(--text); }
+.gp-row dd { margin: 0; color: var(--ink-body); font-size: 14.5px; }
+.gp-ico { color: var(--accent); flex: none; }
+.gp-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.gp-tag { padding: 7px 14px; border-radius: 999px; background: #EEF2FF; color: var(--accent); font-weight: 700; font-size: 13px; transition: background .2s, color .2s, transform .2s var(--ease); }
+.gp-tag b { margin-left: 4px; color: var(--cyan); font-weight: 800; }
+.gp-tag:hover { background: var(--accent); color: #fff; transform: translateY(-2px); }
+.gp-tag:hover b { color: #fff; }
+.gp-devgames { display: flex; flex-wrap: wrap; gap: 12px; }
+.gp-dev { width: 100px; border-radius: 18px; }
+#gpTagsWrap[hidden], #gpDevWrap[hidden] { display: none; }
+
+/* =====================================================================
+   DESKTOP / TABLET (>= 900px): one square grid. player.js sets --cols/--cell
+   and places every block with --c/--r/--cs/--rs (column, row, spans).
+   ===================================================================== */
+@media (min-width: 900px) {
+  .gp { padding: 18px 20px 34px; }
+  .gp-grid { grid-template-columns: repeat(var(--cols), var(--cell)); grid-auto-rows: var(--cell); justify-content: center; }
+  .gp-main, .gp-side, .gp-rail, .gp-mosaic, .gp-strip { display: contents; }
+  .gp-pl { grid-column: var(--c) / span var(--cs, 1); grid-row: var(--r) / span var(--rs, 1); }
+  .gp-grid .gp-thumb { width: 100%; height: 100%; aspect-ratio: auto; }
+  .gp-grid .gp-cat { grid-column: span 2; }
+  .gp-grid .gp-ad { height: 100%; min-height: 0; aspect-ratio: auto; }
+  .gp-box { height: 100%; }
+  .gp-stage { flex: 1; min-height: 0; aspect-ratio: auto; container-type: size; display: grid; place-items: center; }
+  /* the game keeps its aspect ratio inside the (slightly different shaped) stage; the rest is dark */
+  .gp-stage iframe { position: static; width: min(100cqw, calc(100cqh * var(--gp-ar))); height: min(100cqh, calc(100cqw / var(--gp-ar))); }
+  .gp-stage:fullscreen, .gp-stage:-webkit-full-screen, .gp-stage.is-fake { display: block; }
+  .gp-stage:fullscreen iframe, .gp-stage:-webkit-full-screen iframe, .gp-stage.is-fake iframe { position: absolute; width: 100%; height: 100%; }
+}
+
+/* ---------- phone / small screens: rebuilt, not just shrunk ---------- */
+@media (max-width: 899px) {
+  .gp { padding: 0 0 28px; }
+  .gp-grid { gap: 14px; grid-template-areas: "main" "rail" "side" "strip"; }
+  .gp-main { grid-area: main; display: grid; gap: 14px; }
+  .gp-rail { grid-area: rail; }
+  .gp-side { grid-area: side; display: grid; gap: 14px; padding: 0 12px; }
+  .gp-strip { grid-area: strip; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 0 12px; }
+  .gp-box { margin: 0; border-radius: 0 0 18px 18px; }
+  .gp-bar { height: auto; padding: 10px 12px; gap: 10px; }
+  .gp-bar-icon { width: 44px; height: 44px; }
+  .gp-act { width: 42px; height: 42px; border-radius: 12px; }
+  .gp-actions { gap: 6px; }
+  .gp-main > .gp-ad { margin: 0 12px; width: auto; }
+  .gp-rail { display: flex; flex-direction: row; overflow-x: auto; padding: 6px 12px 12px; gap: 10px; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .gp-rail::-webkit-scrollbar { display: none; }
+  .gp-rail .gp-thumb { flex: 0 0 92px; width: 92px; scroll-snap-align: start; border-radius: 16px; }
+  .gp-mosaic { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; grid-auto-flow: dense; }
+  .gp-mosaic .gp-tile--big { grid-column: span 2; grid-row: span 2; }
+  .gp-mosaic .gp-tile--right { grid-column: 2 / span 2; }
+  .gp-strip .gp-cat { grid-column: span 2; padding: 12px; min-height: 70px; font-size: 11.5px; }
+  .gp-cat-ico { width: 38px; height: 38px; border-radius: 12px; }
+  .gp-ad--below { margin: 18px 12px 0; width: auto; }
+  .gp-info { margin: 18px 12px 0; width: auto; padding: 20px 16px 22px; border-radius: 20px; }
+  .gp-info-head { gap: 14px; }
+  .gp-info-icon { width: 76px; height: 76px; border-radius: 18px; }
+  .gp-row { grid-template-columns: 1fr; gap: 4px; }
+  .gp-dev { width: 88px; }
+}
+@media (max-width: 420px) { .gp-bar-title h1 { font-size: 16px; } .gp-act { width: 38px; height: 38px; } }
+@media (prefers-reduced-motion: reduce) { .gp-thumb, .gp-act, .gp-tag, .gp-cat { transition: none; } }
+
+/* Responsive (non fixed-ratio) games fill the whole box */
+.gp[aria-label="Guess The Country"] .gp-stage:not(:fullscreen):not(.is-fake) iframe,
+.gp[aria-label="Daily 7 Quiz"] .gp-stage:not(:fullscreen):not(.is-fake) iframe,
+.gp[aria-label="Bridge Builder 3D"] .gp-stage:not(:fullscreen):not(.is-fake) iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (max-width: 899px) {
+  .gp[aria-label="Guess The Country"] .gp-stage:not(:fullscreen):not(.is-fake),.gp[aria-label="Daily 7 Quiz"] .gp-stage:not(:fullscreen):not(.is-fake),.gp[aria-label="Bridge Builder 3D"] .gp-stage:not(:fullscreen):not(.is-fake) { aspect-ratio: auto; height: 75vh; }
+}

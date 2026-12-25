@@ -1,0 +1,23 @@
+{
+  "id": "water-sort",
+  "name": "Water Sort",
+  "category": "Puzzle",
+  "description": "Pour colorful liquids between glass tubes until every color is sorted. 100+ levels with hints, undo, extra tubes and relaxing sounds.",
+  "thumbnail": "games/water-sort/thumbnail.png",
+  "url": "games/water-sort/index.html",
+  "dateAdded": "2026-11-20",
+  "featured": false,
+  "preview": "games/water-sort/preview.webm",
+  "previewMp4": "games/water-sort/preview.mp4",
+  "controls": "Tap a tube, then tap another tube to pour",
+  "supportsRestart": true,
+  "recommendedGames": [
+    "block-blast",
+    "puzzle",
+    "arrow-puzzle",
+    "cars-drop",
+    "memory-match"
+  ],
+  "aspectRatio": "4/3",
+  "original": true
+}

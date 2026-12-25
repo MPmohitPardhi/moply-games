@@ -1,0 +1,23 @@
+{
+  "id": "watermelon-drop",
+  "name": "Watermelon Drop",
+  "category": "Puzzle",
+  "description": "Drop and merge cute cartoon fruits! Match two identical fruits to grow them into the next one, chain merges for big combos and build the giant Watermelon before the container fills up.",
+  "thumbnail": "games/watermelon-drop/thumbnail.png",
+  "url": "games/watermelon-drop/index.html",
+  "dateAdded": "2026-11-21",
+  "featured": true,
+  "preview": "games/watermelon-drop/preview.webm",
+  "previewMp4": "games/watermelon-drop/preview.mp4",
+  "controls": "Mouse / Touch: move to aim, click or tap to drop",
+  "supportsRestart": true,
+  "recommendedGames": [
+    "cars-drop",
+    "puzzle",
+    "block-blast",
+    "water-sort",
+    "farm-clicker"
+  ],
+  "aspectRatio": "4/3",
+  "original": true
+}

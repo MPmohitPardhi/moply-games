@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+  <title>Farm Tycoon</title>
+  <style>
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      background: #171717;
+      color: #fff;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      overflow: auto;
+      user-select: none
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px
+    }
+
+    @media(max-width:560px) {
+      .wrap {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .panel {
+      background: #222;
+      border-radius: 14px;
+      padding: 14px
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: #A78BFA
+    }
+
+    #coins {
+      font-size: 34px;
+      font-weight: 800
+    }
+
+    #cps {
+      color: #A3A3A3;
+      font-size: 13px;
+      margin-bottom: 10px
+    }
+
+    #field {
+      width: 100%;
+      aspect-ratio: 1.3;
+      border: 0;
+      border-radius: 14px;
+      cursor: pointer;
+      background: radial-gradient(circle at 50% 40%, #3b2f63, #292929);
+      font-size: 64px;
+      color: #fff;
+      transition: transform .08s;
+      position: relative;
+      overflow: hidden
+    }
+
+    #field:active {
+      transform: scale(.97)
+    }
+
+    #field small {
+      display: block;
+      font-size: 13px;
+      color: #C4B5FD;
+      margin-top: 4px
+    }
+
+    .up {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      background: #292929;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #fff;
+      margin-bottom: 8px;
+      cursor: pointer;
+      text-align: left
+    }
+
+    .up:hover:not(:disabled) {
+      border-color: #8B5CF6
+    }
+
+    .up:disabled {
+      opacity: .45;
+      cursor: not-allowed
+    }
+
+    .up b {
+      display: block
+    }
+
+    .up span {
+      color: #A3A3A3;
+      font-size: 12px
+    }
+
+    .up em {
+      font-style: normal;
+      color: #fbbf24;
+      font-weight: 700
+    }
+
+    .pop {
+      position: absolute;
+      color: #fbbf24;
+      font-weight: 800;
+      font-size: 20px;
+      pointer-events: none;
+      animation: up .8s forwards
+    }
+
+    @keyframes up {
+      to {
+        transform: translateY(-60px);
+        opacity: 0
+      }
+    }
+
+    button.r {
+      background: none;
+      border: 1px solid #444;
+      color: #A3A3A3;
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 12px
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="panel">
+      <div id="coins">0</div>
+      <div id="cps"></div>
+      <button id="field" aria-label="Harvest crops">🌾<small>Tap to harvest</small></button>
+    </div>
+    <div class="panel">
+      <h2>Upgrades</h2>
+      <div id="ups"></div><button class="r" id="reset">Reset farm</button>
+    </div>
+  </div>
+  <script>
+    // Farm Tycoon - an idle/simulation game. Harvest coins, buy helpers, grow your farm. Auto-saves.
+    const defs = [{ id: 'hoe', n: 'Better Hoe', d: '+1 coin per tap', base: 15, g: 1.5, click: 1 }, { id: 'farmer', n: 'Farmer', d: '+1 coin/sec', base: 40, g: 1.15, cps: 1 }, { id: 'tractor', n: 'Tractor', d: '+8 coins/sec', base: 400, g: 1.15, cps: 8 }, { id: 'greenhouse', n: 'Greenhouse', d: '+40 coins/sec', base: 3000, g: 1.15, cps: 40 }, { id: 'market', n: 'Farm Market', d: '+200 coins/sec', base: 20000, g: 1.15, cps: 200 }];
+    const $ = id => document.getElementById(id);
+    let s; try { s = JSON.parse(localStorage.getItem('pixo_farm')) } catch (e) { }
+    s = s || { coins: 0, own: {} };
+    const owned = id => s.own[id] || 0, cost = d => Math.ceil(d.base * Math.pow(d.g, owned(d.id)));
+    const perClick = () => 1 + defs.reduce((a, d) => a + (d.click || 0) * owned(d.id), 0), perSec = () => defs.reduce((a, d) => a + (d.cps || 0) * owned(d.id), 0);
+    const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e4 ? (n / 1e3).toFixed(1) + 'K' : Math.floor(n).toString();
+    function render() {
+      $('coins').textContent = fmt(s.coins) + ' 🪙'; $('cps').textContent = perClick() + ' per tap · ' + fmt(perSec()) + ' per second';
+      $('ups').innerHTML = ''; defs.forEach(d => {
+        const b = document.createElement('button'); b.className = 'up'; b.disabled = s.coins < cost(d);
+        b.innerHTML = '<div><b>' + d.n + '</b><span>' + d.d + ' · owned ' + owned(d.id) + '</span></div><em>' + fmt(cost(d)) + '</em>';
+        b.onclick = () => { if (s.coins >= cost(d)) { s.coins -= cost(d); s.own[d.id] = owned(d.id) + 1; save(); render() } }; $('ups').appendChild(b)
+      })
+    }
+    function save() { try { localStorage.setItem('pixo_farm', JSON.stringify(s)) } catch (e) { } }
+    $('field').onclick = e => {
+      s.coins += perClick(); const p = document.createElement('span'); p.className = 'pop'; p.textContent = '+' + perClick(); const r = $('field').getBoundingClientRect();
+      p.style.left = (e.clientX - r.left - 10) + 'px'; p.style.top = (e.clientY - r.top - 20) + 'px'; $('field').appendChild(p); setTimeout(() => p.remove(), 800); render()
+    };
+    $('reset').onclick = () => { if (confirm('Reset your farm?')) { s = { coins: 0, own: {} }; save(); render() } };
+    setInterval(() => { const v = perSec(); if (v) { s.coins += v / 4; render() } }, 250); setInterval(save, 5000); render();
+  </script>
+</body>
+
+</html>

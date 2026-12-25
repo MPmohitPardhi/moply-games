@@ -1,0 +1,23 @@
+{
+  "id": "bubble-blast",
+  "name": "Bubble Blast",
+  "category": "Puzzle",
+  "description": "Aim and shoot colorful glossy bubbles. Match three or more to pop them, clear 100 levels across six worlds and use boosters to beat tricky boards.",
+  "thumbnail": "games/bubble-blast/thumbnail.png",
+  "url": "games/bubble-blast/index.html",
+  "dateAdded": "2026-12-20",
+  "featured": true,
+  "preview": "games/bubble-blast/preview.webm",
+  "previewMp4": "games/bubble-blast/preview.mp4",
+  "controls": "Aim with the mouse or your finger, release to shoot",
+  "supportsRestart": true,
+  "recommendedGames": [
+    "block-blast",
+    "water-sort",
+    "arrow-puzzle",
+    "watermelon-drop",
+    "cars-drop"
+  ],
+  "aspectRatio": "9/16",
+  "original": true
+}

@@ -1,0 +1,46 @@
+{
+  "name": "Parking Jam 3D",
+  "subtitle": "Traffic Escape",
+  "slug": "parking-jam-3d",
+  "entry": "index.html",
+  "thumbnail": "thumbnail.png",
+  "preview": {
+    "mp4": "preview.mp4",
+    "webm": "preview.webm",
+    "poster": "poster.png"
+  },
+  "categories": [
+    "3D",
+    "Parking",
+    "Casual",
+    "Strategy"
+  ],
+  "levels": 200,
+  "description": "PARKING JAM 3D is a colorful traffic puzzle game where every car is trapped in a crowded parking lot. Move vehicles in the correct direction, clear blocked paths and find the perfect sequence to empty the entire parking area.",
+  "controls": {
+    "desktop": "Click a car to drive it out. R = Restart",
+    "mobile": "Tap a car"
+  },
+  "id": "parking-jam-3d",
+  "category": "Puzzle",
+  "dateAdded": "2026-12-08",
+  "featured": false,
+  "supportsRestart": true,
+  "aspectRatio": "16/9",
+  "devices": [
+    "desktop",
+    "tablet",
+    "mobile"
+  ],
+  "tags": [
+    "cars",
+    "parking",
+    "traffic",
+    "3d"
+  ],
+  "recommendedGames": [
+    "water-sort",
+    "puzzle",
+    "car-racing"
+  ]
+}

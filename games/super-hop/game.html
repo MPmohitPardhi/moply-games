@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Super Hop: Kingdom Adventure</title>
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1024" height="576"></canvas>
+  <div id="ui">
+    <!-- MAIN MENU -->
+    <section class="screen" id="menu">
+      <div class="logo">SUPER HOP<small>KINGDOM ADVENTURE</small></div>
+      <div class="menu">
+        <button class="btn play" id="bPlay">▶ Play</button>
+        <button class="btn" id="bCont">Continue</button>
+        <div class="row">
+          <button class="btn blue small" id="bWorld">Select World</button>
+          <button class="btn blue small" id="bLevel">Select Level</button>
+        </div>
+        <div class="row">
+          <button class="btn blue small" id="bSet">⚙ Settings</button>
+          <button class="btn blue small" id="bHow">How to Play</button>
+        </div>
+      </div>
+      <div class="ver" id="verInfo"></div>
+      <button class="btn small blue" id="fsBtn" style="min-width:0">⛶ Fullscreen</button>
+    </section>
+    <!-- WORLD SELECT -->
+    <section class="screen dim" id="worlds">
+      <h2>Select World</h2><div class="grid8" id="worldGrid"></div>
+      <button class="btn blue small" data-go="menu">◀ Back</button>
+    </section>
+    <!-- LEVEL SELECT -->
+    <section class="screen dim" id="levels">
+      <h2 id="lvTitle">World 1</h2><div class="lvgrid" id="levelGrid"></div>
+      <div class="row"><button class="btn blue small" data-go="worlds">◀ Worlds</button><button class="btn blue small" data-go="menu">Main Menu</button></div>
+    </section>
+    <!-- SETTINGS -->
+    <section class="screen dim" id="settings">
+      <div class="panel"><h2>Settings</h2><div id="setBox1"></div>
+        <div class="row" style="margin-top:12px"><button class="btn blue small" data-go="menu">◀ Back</button><button class="btn red small" id="bReset">Reset Progress</button></div></div>
+    </section>
+    <!-- HOW TO PLAY -->
+    <section class="screen dim" id="howto">
+      <div class="panel"><h2>How to Play</h2>
+        <div class="how">
+          <h3>Controls</h3>
+          <div><kbd>←</kbd> <kbd>→</kbd> / <kbd>A</kbd> <kbd>D</kbd> Move</div><div><kbd>Space</kbd> Jump (hold = higher)</div>
+          <div><kbd>Shift</kbd> Run</div><div><kbd>X</kbd> Special: spin attack / fire</div>
+          <div><kbd>↓</kbd> / <kbd>S</kbd> Duck, slide, enter pipes</div><div><kbd>↑</kbd> / <kbd>W</kbd> Climb vines, enter doors</div>
+          <div><kbd>Esc</kbd> Pause</div><div>Mobile: on-screen buttons</div>
+          <h3>Power-ups (from <b>?</b> blocks)</h3>
+          <div><span class="pu" style="background:#ff4a4a"></span>Mega Berry – grow bigger, extra hit</div><div><span class="pu" style="background:#ff9a20"></span>Ember Bloom – shoot fireballs (X)</div>
+          <div><span class="pu" style="background:#3a9aff"></span>Spring Boots – super jump</div><div><span class="pu" style="background:#ffe040"></span>Swift Feather – speed boost</div>
+          <div><span class="pu" style="background:#40e0ff"></span>Bubble Shield – blocks one hit</div><div><span class="pu" style="background:#ff6aa8"></span>Heart Charm – extra life</div>
+          <div><span class="pu" style="background:#ffd84a"></span>Sun Star – invincibility</div><div><span class="pu" style="background:#b46aff"></span>Star Coins – 3 hidden per level</div>
+          <h3>Tips</h3>
+          <div style="grid-column:1/-1">Stomp enemies from above. Spiky foes and plants need a spin attack or fire. Bump <b>?</b> blocks from below, hunt hidden blocks and doors, grab checkpoints, and beat each world's boss to unlock the next kingdom!</div>
+        </div>
+        <div class="row" style="margin-top:12px"><button class="btn blue small" data-go="menu">◀ Back</button></div></div>
+    </section>
+    <!-- PAUSE -->
+    <section class="screen dim" id="pause">
+      <div class="panel"><h2>Paused</h2>
+        <div class="menu" style="margin-top:0">
+          <button class="btn play" id="pResume">▶ Resume</button>
+          <button class="btn" id="pRestart">↻ Restart Level</button>
+          <button class="btn blue" id="pSound">🔊 Sound Settings</button>
+          <button class="btn red" id="pMenu">Main Menu</button>
+        </div></div>
+    </section>
+    <section class="screen dim" id="pauseSet">
+      <div class="panel"><h2>Sound Settings</h2><div id="setBox2"></div><div class="row" style="margin-top:12px"><button class="btn blue small" id="pBack">◀ Back</button></div></div>
+    </section>
+    <!-- LEVEL COMPLETE -->
+    <section class="screen dim" id="complete">
+      <div class="vic">LEVEL COMPLETE!</div>
+      <div class="stars" id="cStars"><i>★</i><i>★</i><i>★</i></div>
+      <div class="stats" id="cStats"></div>
+      <div class="row"><button class="btn play" id="cNext">Next Level ▶</button><button class="btn blue small" id="cRetry">Replay</button><button class="btn blue small" id="cMenu">Menu</button></div>
+    </section>
+    <!-- GAME OVER -->
+    <section class="screen dim" id="gameover">
+      <div class="go">GAME OVER</div>
+      <div class="stats" id="gStats" style="margin-top:14px"></div>
+      <div class="menu" style="margin-top:6px"><button class="btn play" id="gRetry">↻ Retry Level</button><button class="btn" id="gCont">Continue (3 lives)</button><button class="btn red" id="gMenu">Main Menu</button></div>
+    </section>
+    <!-- ENDING -->
+    <section class="screen dim" id="ending">
+      <div class="vic" style="font-size:calc(var(--u)*56)">YOU SAVED THE KINGDOMS!</div>
+      <p style="font-size:calc(var(--u)*22);max-width:calc(var(--u)*640)">Lord Nocturne is defeated and light returns to all eight kingdoms. Thanks for playing Super Hop!</p>
+      <div class="stats" id="eStats"></div>
+      <button class="btn play" id="eMenu">Main Menu</button>
+    </section>
+  </div>
+  <button id="pauseBtn" aria-label="Pause">❚❚</button>
+  <div id="touch">
+    <div class="tb" id="tl" data-k="left">◀</div><div class="tb" id="tr" data-k="right">▶</div>
+    <div class="tb" id="tu" data-k="up">▲</div><div class="tb" id="td" data-k="down">▼</div>
+    <div class="tb" id="tj" data-k="jump">JUMP</div><div class="tb" id="trun" data-k="run">RUN</div><div class="tb" id="tsp" data-k="special">SPIN<br>/FIRE</div>
+  </div>
+</div>
+<div id="rotate">Please rotate your device to landscape to play Super Hop.</div>
+<script src="js/save.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/art.js"></script>
+<script src="js/chars.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/boss.js"></script>
+<script src="js/bot.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

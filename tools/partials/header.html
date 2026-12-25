@@ -1,0 +1,36 @@
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><span data-icon="menu"></span></button>
+    <a class="brand" href="{{ROOT}}index.html" aria-label="Moply Games home"><img src="{{ROOT}}assets/logo.png" alt="Moply Games" width="120" height="40"></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="{{ROOT}}index.html" data-view="home"><span data-icon="home" data-size="18"></span><span>Home</span></a>
+      <a href="{{ROOT}}index.html#trending-row" data-nav="trending"><span data-icon="bolt" data-size="18"></span><span>Trending</span></a>
+      <a href="{{ROOT}}index.html#popular-row" data-nav="popular"><span data-icon="star" data-size="18"></span><span>Popular</span></a>
+      <a href="{{ROOT}}index.html?view=catalog" data-view="catalog"><span data-icon="grid" data-size="18"></span><span>Categories</span></a>
+    </nav>
+    <div class="header-actions">
+      <form class="search" role="search" action="{{ROOT}}index.html" method="get" id="searchForm">
+        <label class="sr-only" for="searchInput">Search games</label>
+        <span class="search-icon" data-icon="search" data-size="18"></span>
+        <input type="search" id="searchInput" name="q" placeholder="Search games, categories..." autocomplete="off" enterkeyhint="search">
+      </form>
+      <a class="icon-btn" id="favBtn" href="{{ROOT}}index.html?view=favorites" aria-label="My favorites" title="My favorites"><span data-icon="heart"></span><span class="count-badge" data-fav-count data-hide-zero hidden>0</span></a>
+      <div class="profile">
+        <button type="button" class="icon-btn" id="profileBtn" aria-label="Profile menu" aria-haspopup="true" aria-expanded="false" title="Profile"><span data-icon="user"></span></button>
+        <div class="profile-menu" id="profileMenu" hidden>
+          <div class="profile-head"><span class="avatar" data-icon="user" data-size="22"></span><div><strong>Guest Player</strong><small><span data-fav-count>0</span> favorite games</small></div></div>
+          <a href="{{ROOT}}index.html?view=favorites"><span data-icon="heart" data-size="16"></span> My Favorites</a>
+          <a href="{{ROOT}}pages/about.html"><span data-icon="star" data-size="16"></span> About Moply Games</a>
+          <button type="button" id="clearFavs"><span data-icon="trash" data-size="16"></span> Clear favorites</button>
+          <p class="profile-note">Favorites are saved in this browser only.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="ad-wrap ad-wrap--header">
+  <div class="ad-slot ad-slot--leaderboard" data-ad="header" role="complementary" aria-label="Advertisement">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-box">Header ad space &middot; 728&times;90</div>
+  </div>
+</div>

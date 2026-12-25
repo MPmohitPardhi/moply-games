@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Ninja Dash</title>
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:#171717;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;touch-action:none;user-select:none}body{display:flex;align-items:center;justify-content:center}canvas{display:block;width:min(100vw,calc(100vh*2));height:auto;aspect-ratio:2/1;background:#222}</style></head>
+<body><canvas id="c" width="800" height="400"></canvas>
+<script>
+// Ninja Dash - Jump (Space/Up/tap top half) over spikes, duck (Down/tap bottom half) under shurikens.
+const c=document.getElementById('c'),x=c.getContext('2d'),W=800,H=400,G=320;
+let n,obs,speed,score,over,t,duck=false,best=+(localStorage.getItem('pixo_ninja_best')||0);
+function reset(){n={x:120,y:G,vy:0,air:false};obs=[];speed=7;score=0;over=false;t=0;duck=false}
+function jump(){if(over){reset();return}if(!n.air&&!duck){n.vy=-14;n.air=true}}
+addEventListener('keydown',e=>{if(e.key===' '||e.key==='ArrowUp'||e.key==='w'){e.preventDefault();jump()}if(e.key==='ArrowDown'||e.key==='s'){e.preventDefault();duck=true}});
+addEventListener('keyup',e=>{if(e.key==='ArrowDown'||e.key==='s')duck=false});
+c.addEventListener('pointerdown',e=>{const r=c.getBoundingClientRect();if(over||(e.clientY-r.top)/r.height<.5)jump();else duck=true});
+addEventListener('pointerup',()=>duck=false);
+function update(){if(over)return;t++;score+=speed*.04;speed=7+Math.min(7,score/150);
+ n.vy+=.8;n.y+=n.vy;if(n.y>=G){n.y=G;n.vy=0;n.air=false}
+ if(t%Math.max(45,95-(score/10|0))===0||(!obs.length&&t>30)){const f=Math.random()<.4;obs.push(f?{x:W+40,y:G-62,w:34,h:24,fly:true}:{x:W+40,y:G-34,w:30,h:34,fly:false})}
+ const h=duck&&!n.air?30:62,top=n.y-h;
+ for(const o of obs){o.x-=speed*(o.fly?1.15:1);if(n.x+14>o.x&&n.x-14<o.x+o.w&&n.y>o.y&&top<o.y+o.h)over=true}
+ obs=obs.filter(o=>o.x>-60);if(over){best=Math.max(best,score|0);try{localStorage.setItem('pixo_ninja_best',best)}catch(e){}}}
+function draw(){x.fillStyle='#1b1830';x.fillRect(0,0,W,H);x.fillStyle='#e5e7eb';x.beginPath();x.arc(650,80,38,0,7);x.fill();x.fillStyle='#1b1830';x.beginPath();x.arc(664,72,34,0,7);x.fill();
+ x.fillStyle='#262244';for(let i=0;i<5;i++){const bx=((i*220-t*.8)%1100+1100)%1100-120;x.fillRect(bx,G-90-(i%2)*40,60,90+(i%2)*40+4)}
+ x.fillStyle='#2b2b2b';x.fillRect(0,G,W,H-G);x.fillStyle='#8B5CF6';x.fillRect(0,G,W,4);
+ for(const o of obs){if(o.fly){x.save();x.translate(o.x+17,o.y+12);x.rotate(t*.4);x.fillStyle='#d4d4d8';x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?7:18;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.fill();x.restore()}
+  else{x.fillStyle='#ef4444';for(let i=0;i<3;i++){x.beginPath();x.moveTo(o.x+i*10,G);x.lineTo(o.x+i*10+5,G-34);x.lineTo(o.x+i*10+10,G);x.fill()}}}
+ const h=duck&&!n.air?30:62;x.fillStyle='#8B5CF6';x.beginPath();x.roundRect(n.x-14,n.y-h,28,h,6);x.fill();x.fillStyle='#171717';x.fillRect(n.x-14,n.y-h+8,28,10);x.fillStyle='#fff';x.fillRect(n.x+2,n.y-h+10,7,4);
+ x.fillStyle='#A78BFA';x.fillRect(n.x-26-Math.sin(t*.3)*4,n.y-h+8,14,4);
+ x.fillStyle='#fff';x.font='bold 18px system-ui';x.textAlign='left';x.fillText('Score '+(score|0),14,28);x.textAlign='right';x.fillText('Best '+best,W-14,28);
+ if(over){x.fillStyle='rgba(0,0,0,.7)';x.fillRect(0,0,W,H);x.fillStyle='#fff';x.textAlign='center';x.font='bold 38px system-ui';x.fillText('Defeated!',W/2,H/2-14);x.font='18px system-ui';x.fillStyle='#A78BFA';x.fillText('Tap or press Space to dash again',W/2,H/2+24)}
+ else if(t<160){x.fillStyle='rgba(255,255,255,.85)';x.textAlign='center';x.font='16px system-ui';x.fillText('Jump: Space / ↑ / tap top   Duck: ↓ / hold bottom',W/2,70)}}
+function loop(){update();draw();requestAnimationFrame(loop)}
+reset();loop();
+</script></body></html>

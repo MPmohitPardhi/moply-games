@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,follow">
+<title>Daily 7 Quiz – Moply Games</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Seven trivia questions every day. Beat the timer, build your streak.">
+<link href="fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="css/detail.css">
+</head>
+<body>
+<main>
+<div class="head"><img src="icon.png" alt="Daily 7 Quiz logo"><div><h1>Daily 7 Quiz</h1><p class="tag">7 QUESTIONS. ONE DAILY CHALLENGE.</p></div></div>
+<div id="stage" style="background-image:url(thumbnail.png)" role="region" aria-label="Game preview"></div>
+<div class="btns"><button class="play" id="play">Play Now</button><button id="fs">Fullscreen</button></div>
+<h2>About the game</h2>
+<p>Welcome to Daily 7 Quiz! Challenge your knowledge with seven exciting questions every day. Race against the timer, explore different categories, build your daily streak and discover how much you know. Complete today’s challenge, beat your personal best and return tomorrow for a brand-new quiz.</p>
+<h2>How to play</h2>
+<ol><li>Start today’s quiz.</li><li>Read the question.</li><li>Select one of four answers.</li><li>Beat the countdown.</li><li>Earn points.</li><li>Complete all seven questions.</li><li>Check your result.</li><li>Share your score.</li><li>Return tomorrow.</li></ol>
+<h2>Features</h2>
+<ul><li>Seven new questions every day</li><li>Seven quiz categories, with flags, animals, food and more</li><li>Three difficulty levels in practice mode</li><li>Timed answers</li><li>Practice mode</li><li>Daily streaks</li><li>Achievements</li><li>Statistics</li><li>Shareable results</li><li>Sound effects</li><li>Responsive interface</li></ul>
+</main>
+<script>
+const stage=document.getElementById('stage');let frame=null;
+function start(){if(frame)return;frame=document.createElement('iframe');frame.src='game.html';frame.title='Daily 7 Quiz';frame.allow='fullscreen';stage.append(frame)}
+document.getElementById('play').onclick=start;
+document.getElementById('fs').onclick=()=>{start();try{document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen()}catch(e){}};
+</script>
+</body>
+</html>

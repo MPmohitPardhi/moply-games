@@ -1,0 +1,19 @@
+{
+  "id": "snake",
+  "name": "Snake",
+  "category": "Arcade",
+  "description": "The timeless arcade classic. Eat gems to grow longer, but do not hit the walls or your own tail.",
+  "thumbnail": "thumbnail.png",
+  "entry": "game.html",
+  "dateAdded": "2026-09-20",
+  "featured": false,
+  "controls": "Arrow keys / WASD, or swipe",
+  "supportsRestart": true,
+  "recommendedGames": [
+    "pong",
+    "ninja-dash",
+    "maze-runner",
+    "space-shooter",
+    "block-blast"
+  ]
+}

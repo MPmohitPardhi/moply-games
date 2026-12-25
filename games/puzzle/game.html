@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>2048 Puzzle</title>
+<style>
+/* Outfit (SIL OFL 1.1) is self-hosted: no request to Google Fonts */
+@font-face{font-family:'Outfit';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/outfit-latin-500.woff2') format('woff2')}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/outfit-latin-700.woff2') format('woff2')}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:800;font-display:swap;src:url('fonts/outfit-latin-800.woff2') format('woff2')}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;color:#fff;font-family:'Outfit',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;touch-action:none;user-select:none}
+
+/* ---------- Background ---------- */
+body{
+  display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(1200px 700px at 15% -10%,#2a1b57 0%,transparent 60%),
+    radial-gradient(900px 600px at 110% 110%,#3a1a66 0%,transparent 55%),
+    #0e0e14;
+}
+body::before,body::after{
+  content:"";position:fixed;width:46vmax;height:46vmax;border-radius:50%;
+  filter:blur(90px);opacity:.35;pointer-events:none;z-index:0;
+}
+body::before{background:#8B5CF6;top:-18vmax;left:-14vmax;animation:float1 14s ease-in-out infinite alternate}
+body::after{background:#EC4899;bottom:-22vmax;right:-16vmax;opacity:.22;animation:float2 18s ease-in-out infinite alternate}
+@keyframes float1{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+@keyframes float2{to{transform:translate(-8vmax,-5vmax) scale(1.1)}}
+
+/* ---------- Layout ---------- */
+.wrap{position:relative;z-index:1;width:min(92vw,92vh - 90px,460px);animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.top h1{
+  margin:0;font-size:clamp(34px,10vw,52px);font-weight:800;letter-spacing:-1px;line-height:1;
+  background:linear-gradient(135deg,#C4B5FD 0%,#A78BFA 40%,#F0ABFC 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 18px rgba(139,92,246,.55));
+}
+
+/* ---------- Score cards ---------- */
+.sc{display:flex;gap:8px}
+.sc div{
+  min-width:74px;padding:7px 14px;text-align:center;
+  font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#A9A3C4;
+  background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.10);border-radius:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.sc b{display:block;margin-top:1px;font-size:20px;font-weight:800;letter-spacing:0;color:#fff}
+
+/* ---------- Board ---------- */
+#board{
+  position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+  padding:10px;border-radius:20px;aspect-ratio:1;
+  background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),#16161f;
+  border:1px solid rgba(255,255,255,.09);
+  box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(139,92,246,.10),0 0 60px rgba(139,92,246,.18),inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+/* ---------- Tiles ---------- */
+.t{
+  border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:clamp(22px,7.4vw,40px);letter-spacing:-.5px;
+  background:rgba(255,255,255,.045);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.45),inset 0 -1px 0 rgba(255,255,255,.04);
+  transition:background .15s,box-shadow .2s;
+}
+.t[class*=" v"]{
+  animation:pop .16s cubic-bezier(.2,.9,.3,1.3) both;
+  text-shadow:0 2px 8px rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.14);
+}
+@keyframes pop{from{transform:scale(.86);opacity:.65}to{transform:none;opacity:1}}
+
+.v2   {background:linear-gradient(145deg,#4a3b82,#3a2e69);box-shadow:0 6px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+.v4   {background:linear-gradient(145deg,#5a46a3,#463785);box-shadow:0 6px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14)}
+.v8   {background:linear-gradient(145deg,#7a58e0,#5f3fc0);box-shadow:0 6px 16px rgba(95,63,192,.45),inset 0 1px 0 rgba(255,255,255,.18)}
+.v16  {background:linear-gradient(145deg,#8a62f5,#6b46d9);box-shadow:0 6px 18px rgba(107,70,217,.5),inset 0 1px 0 rgba(255,255,255,.2)}
+.v32  {background:linear-gradient(145deg,#9b72ff,#7c4ff0);box-shadow:0 0 22px rgba(139,92,246,.55),inset 0 1px 0 rgba(255,255,255,.25)}
+.v64  {background:linear-gradient(145deg,#b48aff,#8e5cf8);box-shadow:0 0 26px rgba(167,139,250,.65),inset 0 1px 0 rgba(255,255,255,.28)}
+.v128 {background:linear-gradient(145deg,#d0b8ff,#a98bfb);color:#1a1033;text-shadow:none;font-size:clamp(20px,6.4vw,34px);box-shadow:0 0 28px rgba(196,181,253,.7),inset 0 1px 0 rgba(255,255,255,.5)}
+.v256 {background:linear-gradient(145deg,#e0ccff,#bfa3fd);color:#1a1033;text-shadow:none;font-size:clamp(20px,6.4vw,34px);box-shadow:0 0 32px rgba(216,180,254,.75),inset 0 1px 0 rgba(255,255,255,.55)}
+.v512 {background:linear-gradient(145deg,#f0d9ff,#d5b4fd);color:#1a1033;text-shadow:none;font-size:clamp(20px,6.4vw,34px);box-shadow:0 0 36px rgba(240,171,252,.8),inset 0 1px 0 rgba(255,255,255,.6)}
+.v1024{background:linear-gradient(145deg,#fbe4ff,#f0abfc);color:#1a1033;text-shadow:none;font-size:clamp(17px,5.4vw,29px);box-shadow:0 0 40px rgba(244,114,182,.7),inset 0 1px 0 rgba(255,255,255,.7)}
+.v2048{
+  background:linear-gradient(135deg,#fff 0%,#fde68a 45%,#f0abfc 100%);color:#1a1033;text-shadow:none;
+  font-size:clamp(17px,5.4vw,29px);
+  box-shadow:0 0 48px rgba(253,230,138,.85),0 0 90px rgba(240,171,252,.6),inset 0 1px 0 #fff;
+  animation:pop .16s cubic-bezier(.2,.9,.3,1.3) both,glow 1.6s ease-in-out infinite alternate;
+}
+@keyframes glow{to{filter:brightness(1.12) saturate(1.15)}}
+
+/* ---------- Game over / win overlay ---------- */
+#msg{
+  position:absolute;inset:0;border-radius:20px;display:none;flex-direction:column;
+  align-items:center;justify-content:center;gap:18px;
+  font-size:clamp(28px,8vw,40px);font-weight:800;letter-spacing:-.5px;text-align:center;
+  background:radial-gradient(circle at 50% 40%,rgba(60,35,120,.82),rgba(14,14,20,.92));
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  animation:fade .35s ease both;
+}
+#msg span{
+  background:linear-gradient(135deg,#fff,#C4B5FD 55%,#F0ABFC);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 20px rgba(139,92,246,.7));
+  animation:zoom .5s cubic-bezier(.2,.9,.3,1.3) both;
+}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes zoom{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+
+/* ---------- Button ---------- */
+button{
+  background:linear-gradient(135deg,#9b72ff,#7c3aed);color:#fff;border:0;border-radius:12px;
+  padding:12px 26px;font:700 15px 'Outfit',system-ui,sans-serif;letter-spacing:.3px;cursor:pointer;
+  box-shadow:0 8px 24px rgba(124,58,237,.5),inset 0 1px 0 rgba(255,255,255,.3);
+  transition:transform .15s,box-shadow .2s,filter .2s;
+}
+button:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 12px 30px rgba(124,58,237,.65),inset 0 1px 0 rgba(255,255,255,.35)}
+button:active{transform:translateY(1px) scale(.97)}
+
+/* ---------- Hint text ---------- */
+p{color:#8e89a8;font-size:13px;font-weight:500;text-align:center;margin:16px 0 0;letter-spacing:.2px}
+</style></head>
+<body><div class="wrap"><div class="top"><h1>2048</h1><div class="sc"><div>SCORE<b id="s">0</b></div><div>BEST<b id="b">0</b></div></div></div>
+<div id="board"><div id="msg"><span id="mt"></span><button id="again">Try again</button></div></div>
+<p>Use arrow keys or swipe to merge tiles and reach 2048.</p></div>
+<script>
+// 2048 puzzle - merge equal tiles. Arrow keys / WASD / swipe.
+const N=4,board=document.getElementById('board'),msg=document.getElementById('msg');
+let g,score,best=+(localStorage.getItem('pixo_2048_best')||0),won=false;
+const $=id=>document.getElementById(id);
+function init(){g=Array.from({length:N},()=>Array(N).fill(0));score=0;won=false;msg.style.display='none';add();add();draw()}
+function add(){const e=[];g.forEach((r,i)=>r.forEach((v,j)=>{if(!v)e.push([i,j])}));if(!e.length)return;const[i,j]=e[Math.random()*e.length|0];g[i][j]=Math.random()<.9?2:4}
+function slide(row){const a=row.filter(v=>v);let s=0;for(let i=0;i<a.length-1;i++)if(a[i]===a[i+1]){a[i]*=2;s+=a[i];a.splice(i+1,1)}while(a.length<N)a.push(0);return[a,s]}
+function move(d){ // 0 left,1 right,2 up,3 down
+ const old=JSON.stringify(g);
+ for(let k=0;k<N;k++){const line=[];for(let m=0;m<N;m++)line.push(d<2?g[k][m]:g[m][k]);if(d%2)line.reverse();
+  const[r,s]=slide(line);score+=s;if(d%2)r.reverse();for(let m=0;m<N;m++){if(d<2)g[k][m]=r[m];else g[m][k]=r[m]}}
+ if(JSON.stringify(g)!==old){add();if(score>best){best=score;try{localStorage.setItem('pixo_2048_best',best)}catch(e){}}draw();check()}
+}
+function canMove(){for(let i=0;i<N;i++)for(let j=0;j<N;j++){if(!g[i][j])return true;if(j<N-1&&g[i][j]===g[i][j+1])return true;if(i<N-1&&g[i][j]===g[i+1][j])return true}return false}
+function check(){if(!won&&g.flat().includes(2048)){won=true;show('You made 2048!')}else if(!canMove())show('Game over')}
+function show(t){$('mt').textContent=t;msg.style.display='flex'}
+function draw(){[...board.querySelectorAll('.t')].forEach(n=>n.remove());
+ g.flat().forEach(v=>{const d=document.createElement('div');d.className='t'+(v?' v'+v:'');d.textContent=v||'';board.appendChild(d)});
+ $('s').textContent=score;$('b').textContent=best}
+$('again').onclick=init;
+addEventListener('keydown',e=>{const m={ArrowLeft:0,ArrowRight:1,ArrowUp:2,ArrowDown:3,a:0,d:1,w:2,s:3}[e.key];if(m!==undefined){e.preventDefault();move(m)}});
+let sx,sy;addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
+addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
+ move(Math.abs(dx)>Math.abs(dy)?(dx>0?1:0):(dy>0?3:2))});
+init();
+</script></body></html>

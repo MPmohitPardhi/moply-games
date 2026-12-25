@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Connect Four</title>
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:#171717;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;user-select:none}
+body{display:flex;align-items:center;justify-content:center}.wrap{width:min(94vw,(100vh - 110px)*7/6,560px);text-align:center}
+#status{height:28px;font-weight:600;color:#A78BFA;margin-bottom:8px}
+#board{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;background:#3b2f63;padding:8px;border-radius:14px;aspect-ratio:7/6}
+.col{display:grid;grid-template-rows:repeat(6,1fr);gap:6px;cursor:pointer;border-radius:8px}.col:hover{background:rgba(255,255,255,.07)}
+.d{border-radius:50%;background:#171717;aspect-ratio:1;transition:background .2s}.d.p1{background:#8B5CF6}.d.p2{background:#fbbf24}.d.win{box-shadow:0 0 0 3px #fff}
+.ctl{display:flex;gap:8px;justify-content:center;margin-top:12px}
+button{background:#292929;color:#fff;border:1px solid #444;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer;font-size:14px}button.on{background:#8B5CF6;border-color:#8B5CF6}</style></head>
+<body><div class="wrap"><div id="status" aria-live="polite"></div><div id="board"></div>
+<div class="ctl"><button id="m1" class="on">vs Computer</button><button id="m2">2 Players</button><button id="rs">New game</button></div></div>
+<script>
+// Connect Four - you are purple. Drop discs, connect four in a row. Computer or 2-player mode.
+const R=6,C=7,board=document.getElementById('board'),st=document.getElementById('status'),$=id=>document.getElementById(id);
+let g,turn,done,cpu=true,busy=false;
+function init(){g=Array.from({length:R},()=>Array(C).fill(0));turn=1;done=false;busy=false;board.innerHTML='';
+ for(let c=0;c<C;c++){const col=document.createElement('div');col.className='col';col.setAttribute('role','button');col.setAttribute('aria-label','Drop in column '+(c+1));
+  for(let r=0;r<R;r++){const d=document.createElement('div');d.className='d';d.id='d'+r+'_'+c;col.appendChild(d)}col.onclick=()=>human(c);board.appendChild(col)}
+ msg()}
+function msg(t){st.textContent=t||(cpu?(turn===1?'Your turn':'Computer is thinking...'):'Player '+turn+"'s turn")}
+function drop(c,p){for(let r=R-1;r>=0;r--)if(!g[r][c]){g[r][c]=p;$('d'+r+'_'+c).classList.add('p'+p);return r}return -1}
+function winner(p){const D=[[0,1],[1,0],[1,1],[1,-1]];for(let r=0;r<R;r++)for(let c=0;c<C;c++)for(const[dr,dc]of D){const cells=[];for(let k=0;k<4;k++){const rr=r+dr*k,cc=c+dc*k;if(rr<0||rr>=R||cc<0||cc>=C||g[rr][cc]!==p)break;cells.push([rr,cc])}if(cells.length===4)return cells}return null}
+function after(p){const w=winner(p);if(w){done=true;w.forEach(([r,c])=>$('d'+r+'_'+c).classList.add('win'));msg(cpu?(p===1?'You win!':'Computer wins!'):'Player '+p+' wins!');return true}
+ if(g[0].every(Boolean)){done=true;msg("It's a draw!");return true}return false}
+function human(c){if(done||busy||g[0][c])return;drop(c,turn);if(after(turn))return;turn=3-turn;msg();if(cpu&&turn===2){busy=true;setTimeout(ai,450)}}
+function ai(){const open=[...Array(C).keys()].filter(c=>!g[0][c]);const tryWin=p=>{for(const c of open){const r=drop2(c,p);if(r<0)continue;const w=winner(p);g[r][c]=0;if(w)return c}return null};
+ let c=tryWin(2);if(c===null)c=tryWin(1);
+ if(c===null){open.sort((a,b)=>Math.abs(a-3)-Math.abs(b-3)+(Math.random()-.5));c=open[0]}
+ drop(c,2);busy=false;if(after(2))return;turn=1;msg()}
+function drop2(c,p){for(let r=R-1;r>=0;r--)if(!g[r][c]){g[r][c]=p;return r}return -1}
+function mode(v){cpu=v;$('m1').classList.toggle('on',v);$('m2').classList.toggle('on',!v);init()}
+$('m1').onclick=()=>mode(true);$('m2').onclick=()=>mode(false);$('rs').onclick=init;init();
+</script></body></html>

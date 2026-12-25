@@ -1,0 +1,26 @@
+{
+  "id": "tank-warfare-x",
+  "name": "Tank Warfare X",
+  "category": "Action",
+  "description": "Command your tank across six 3D battlefields and 60 levels. Hide behind hills and rocks, fight with two ally tanks, and clear survival, time attack and boss missions to earn stars.",
+  "thumbnail": "games/tank-warfare-x/thumbnail.png",
+  "url": "games/tank-warfare-x/index.html",
+  "entry": "game.html",
+  "dateAdded": "2026-12-22",
+  "featured": false,
+  "popularity": 0,
+  "likes": 0,
+  "preview": "games/tank-warfare-x/preview.webm",
+  "previewMp4": "games/tank-warfare-x/preview.mp4",
+  "controls": "W/S or Up/Down: drive | A/D or Left/Right: turn | Q/E: aim turret | Space: fire | Shift: brake | P: pause",
+  "supportsRestart": true,
+  "recommendedGames": [
+    "flag-detective",
+    "tile-match-master",
+    "water-sort",
+    "bridge-builder-3d",
+    "block-blast"
+  ],
+  "aspectRatio": "16/9",
+  "original": true
+}

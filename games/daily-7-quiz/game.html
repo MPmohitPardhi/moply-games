@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daily 7 Quiz</title>
+<meta name="claude:search" content="Daily 7 Quiz is a browser trivia game that gives every player the same seven questions each day. You answer against a 15-second timer, earn up to 700 points and keep a daily streak. It has a purple and cyan glass look with 3D-style cards, plus practice mode, category quizzes, statistics and achievements. Similar to Wordle-style daily puzzles or Trivia Crack.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div id="mpLoad" role="status" style="position:fixed;inset:0;z-index:99999;display:grid;place-content:center;justify-items:center;gap:14px;background:#101426;color:#fff;font:700 16px system-ui,sans-serif"><div style="width:46px;height:46px;border-radius:50%;border:5px solid #ffffff33;border-top-color:#63E5D4;animation:mpSpin .8s linear infinite"></div>Loading game...<style>@keyframes mpSpin{to{transform:rotate(360deg)}}</style></div>
+<script>addEventListener("load",function(){var e=document.getElementById("mpLoad");if(e)e.remove()});</script>
+
+<div id="bg" aria-hidden="true"><span style="left:6%;top:14%;font-size:3rem">?</span><span style="left:86%;top:24%;font-size:2.4rem;animation-delay:-3s">★</span><span style="left:12%;top:72%;font-size:2.6rem;animation-delay:-5s">◆</span><span style="left:80%;top:78%;font-size:3.4rem;animation-delay:-2s">?</span><span style="left:48%;top:92%;font-size:2rem;animation-delay:-6s">★</span></div>
+<main id="app" tabindex="-1"></main>
+<script src="data/questions.js"></script>
+<script src="js/app.js"></script>
+<script>
+(function () {
+  var RE = /[\u{1F1E6}-\u{1F1FF}]{2}/gu;
+  function fix(node) {
+    var w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT), list = [], t;
+    while ((t = w.nextNode())) {
+      if (t.nodeValue.match(RE) && !t.parentNode.closest('script,style,option,textarea')) list.push(t);
+    }
+    list.forEach(function (t) {
+      var box = document.createDocumentFragment(), s = t.nodeValue, last = 0;
+      s.replace(RE, function (flag, i) {
+        var code = Array.from(flag, function (c) { return String.fromCharCode(c.codePointAt(0) - 127397); }).join('').toLowerCase();
+        var img = document.createElement('img');
+        img.src = '../../assets/flags/' + code + '.svg';
+        img.alt = 'Flag';
+        img.style.cssText = 'height:1em;width:auto;vertical-align:-0.12em;border-radius:3px';
+        box.append(s.slice(last, i), img);
+        last = i + flag.length;
+      });
+      box.append(s.slice(last));
+      t.replaceWith(box);
+    });
+  }
+  fix(document.body);
+  new MutationObserver(function () { fix(document.body); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+})();
+</script>
+</body>
+</html>

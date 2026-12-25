@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Maze Runner</title>
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:#171717;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;touch-action:none;user-select:none}body{display:flex;align-items:center;justify-content:center}canvas{display:block;width:min(100vw,calc(100vh*420/460));height:auto;aspect-ratio:420/460;background:#1c1c1c}</style></head>
+<body><canvas id="c" width="420" height="460"></canvas>
+<script>
+// Maze Runner - collect all gold keys to unlock the exit. Arrow keys / WASD / swipe. Each level is a bigger maze.
+const c=document.getElementById('c'),x=c.getContext('2d'),SZ=420;
+let lvl=1,n,cell,grid,pl,keysLeft,keyList,exit,won,steps,t0,best=+(localStorage.getItem('pixo_maze_lvl')||1);
+function gen(){n=7+lvl*2;if(n>25)n=25;cell=SZ/n;grid=Array.from({length:n},()=>Array.from({length:n},()=>({w:[1,1,1,1],v:0}))); // walls: up,right,down,left
+ const st=[[0,0]];grid[0][0].v=1;const D=[[0,-1,0,2],[1,0,1,3],[0,1,2,0],[-1,0,3,1]];
+ while(st.length){const[cx,cy]=st[st.length-1];const o=D.filter(([dx,dy])=>{const a=cx+dx,b=cy+dy;return a>=0&&b>=0&&a<n&&b<n&&!grid[b][a].v}).sort(()=>Math.random()-.5);
+  if(!o.length){st.pop();continue}const[dx,dy,w,ow]=o[0];grid[cy][cx].w[w]=0;grid[cy+dy][cx+dx].w[ow]=0;grid[cy+dy][cx+dx].v=1;st.push([cx+dx,cy+dy])}
+ // extra openings so there are loops
+ for(let i=0;i<n;i++){const a=1+Math.random()*(n-2)|0,b=Math.random()*(n-1)|0;grid[b][a].w[1]=0;grid[b][a+1>=n?a:a+1].w[3]=0}
+ pl={x:0,y:0};exit={x:n-1,y:n-1};keyList=[];const kc=Math.min(2+lvl,6);
+ while(keyList.length<kc){const k={x:Math.random()*n|0,y:Math.random()*n|0};if((k.x+k.y>3)&&!(k.x===exit.x&&k.y===exit.y)&&!keyList.some(q=>q.x===k.x&&q.y===k.y))keyList.push(k)}
+ keysLeft=kc;won=false;steps=0;t0=performance.now()}
+function mv(dx,dy){if(won){lvl++;best=Math.max(best,lvl);try{localStorage.setItem('pixo_maze_lvl',best)}catch(e){}gen();return}
+ const w=dx===1?1:dx===-1?3:dy===1?2:0;if(grid[pl.y][pl.x].w[w])return;pl.x+=dx;pl.y+=dy;steps++;
+ const i=keyList.findIndex(k=>k.x===pl.x&&k.y===pl.y);if(i>=0){keyList.splice(i,1);keysLeft--}
+ if(!keysLeft&&pl.x===exit.x&&pl.y===exit.y)won=true}
+addEventListener('keydown',e=>{const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]}[e.key];if(m){e.preventDefault();mv(...m)}else if(e.key===' '&&won)mv(0,0)});
+let sx,sy;c.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
+c.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(won){mv(0,0);return}if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;
+ if(Math.abs(dx)>Math.abs(dy))mv(Math.sign(dx),0);else mv(0,Math.sign(dy))});
+function draw(){x.fillStyle='#1c1c1c';x.fillRect(0,0,420,460);x.save();x.translate(0,40);
+ x.fillStyle=keysLeft?'#292929':'#3b6d4a';x.fillRect(exit.x*cell+2,exit.y*cell+2,cell-4,cell-4);
+ x.strokeStyle='#8B5CF6';x.lineWidth=Math.max(2,cell/9);x.lineCap='round';x.beginPath();
+ for(let j=0;j<n;j++)for(let i=0;i<n;i++){const w=grid[j][i].w,X=i*cell,Y=j*cell;if(w[0]){x.moveTo(X,Y);x.lineTo(X+cell,Y)}if(w[1]){x.moveTo(X+cell,Y);x.lineTo(X+cell,Y+cell)}if(w[2]){x.moveTo(X,Y+cell);x.lineTo(X+cell,Y+cell)}if(w[3]){x.moveTo(X,Y);x.lineTo(X,Y+cell)}}
+ x.stroke();x.fillStyle='#fbbf24';keyList.forEach(k=>{x.beginPath();x.arc(k.x*cell+cell/2,k.y*cell+cell/2,cell*.22,0,7);x.fill()});
+ x.fillStyle='#fff';x.beginPath();x.arc(pl.x*cell+cell/2,pl.y*cell+cell/2,cell*.3,0,7);x.fill();x.restore();
+ x.fillStyle='#fff';x.font='bold 16px system-ui';x.textAlign='left';x.fillText('Level '+lvl,10,26);x.textAlign='center';x.fillStyle='#fbbf24';x.fillText('Keys left: '+keysLeft,210,26);x.textAlign='right';x.fillStyle='#A3A3A3';x.fillText('Steps '+steps,410,26);
+ if(won){x.fillStyle='rgba(0,0,0,.72)';x.fillRect(0,0,420,460);x.fillStyle='#fff';x.textAlign='center';x.font='bold 32px system-ui';x.fillText('Level complete!',210,225);x.font='16px system-ui';x.fillStyle='#A78BFA';x.fillText('Tap or press any arrow for the next level',210,260)}
+ requestAnimationFrame(draw)}
+gen();draw();
+</script></body></html>

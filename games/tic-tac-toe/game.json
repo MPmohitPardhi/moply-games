@@ -1,0 +1,20 @@
+{
+  "id": "tic-tac-toe",
+  "name": "Tic Tac Toe 2 Player",
+  "category": "Multiplayer",
+  "description": "Challenge a friend on the same device in this classic game of noughts and crosses, with a running scoreboard.",
+  "thumbnail": "thumbnail.png",
+  "entry": "game.html",
+  "dateAdded": "2026-10-02",
+  "featured": false,
+  "controls": "Click or tap a cell",
+  "supportsRestart": true,
+  "recommendedGames": [
+    "connect-four",
+    "chess-master",
+    "ludo",
+    "memory-match",
+    "pong"
+  ],
+  "aspectRatio": "4/3"
+}

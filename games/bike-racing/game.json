@@ -1,0 +1,20 @@
+{
+  "id": "bike-racing",
+  "name": "Bike Racing",
+  "category": "Racing",
+  "description": "Ride a stunt bike through an endless course. Jump barriers, launch off ramps and grab coins as the speed keeps climbing.",
+  "thumbnail": "thumbnail.png",
+  "entry": "game.html",
+  "dateAdded": "2026-11-12",
+  "featured": true,
+  "popularity": 8700,
+  "controls": "Space / ↑ / tap to jump",
+  "supportsRestart": true,
+  "recommendedGames": [
+    "car-racing",
+    "ninja-dash",
+    "super-hop",
+    "space-shooter",
+    "snake"
+  ]
+}

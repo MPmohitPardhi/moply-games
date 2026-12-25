@@ -1,0 +1,22 @@
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes pulseOk{0%{transform:scale(1)}40%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes burst{from{opacity:1;transform:translate(0,0) scale(1)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
+@keyframes floatUp{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-70px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes glow{0%,100%{box-shadow:0 8px 24px rgba(139,92,246,.4)}50%{box-shadow:0 8px 40px rgba(34,211,238,.65)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes enter{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:perspective(700px) rotateX(4deg) rotateY(-4deg)}50%{transform:perspective(700px) rotateX(-3deg) rotateY(5deg) translateY(-4px)}}
+.pulse{animation:glow 2.6s ease-in-out infinite}.spin-globe{animation:spin 6s linear infinite}.css-globe-map{animation:mapmove 18s linear infinite}
+@keyframes mapmove{to{background-position:360px 0,0 0}}
+.stage.enter .prompt,.stage.enter .answers>*{animation:enter .4s both}.stage.enter .answers>*:nth-child(2){animation-delay:.05s}.stage.enter .answers>*:nth-child(3){animation-delay:.1s}.stage.enter .answers>*:nth-child(4){animation-delay:.15s}
+.flag-frame.tilt{animation:floaty 7s ease-in-out infinite}
+.stage.shake{animation:shake .4s}
+.mode-grid>*,.tiles>*,.col-grid>*{animation:enter .45s both}.tiles>*:nth-child(n+3),.mode-grid>*:nth-child(n+3){animation-delay:.06s}.tiles>*:nth-child(n+5),.mode-grid>*:nth-child(n+6){animation-delay:.12s}
+/* reduced motion / low performance */
+.reduce-motion *,.reduce-motion *::before,.reduce-motion *::after,.low-perf .pulse,.low-perf .flag-frame.tilt{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+.reduce-motion .spin-globe,.reduce-motion .css-globe-map,.reduce-motion .trophy{animation:none!important}

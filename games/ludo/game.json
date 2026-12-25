@@ -1,0 +1,20 @@
+{
+  "id": "ludo",
+  "name": "Ludo & Snakes",
+  "category": "Multiplayer",
+  "description": "Classic Ludo and Snakes & Ladders. Play against the computer, pass and play with friends on one device, or go online with private rooms and random matchmaking.",
+  "thumbnail": "thumbnail.png",
+  "entry": "game.html",
+  "dateAdded": "2026-11-19",
+  "featured": true,
+  "controls": "Tap the dice, then tap a token",
+  "supportsRestart": true,
+  "recommendedGames": [
+    "chess-master",
+    "connect-four",
+    "tic-tac-toe",
+    "pong",
+    "memory-match"
+  ],
+  "aspectRatio": "4/3"
+}

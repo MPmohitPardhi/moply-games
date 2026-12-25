@@ -1,0 +1,22 @@
+{
+  "id": "flag-detective",
+  "name": "Flag Detective – 3D World Flag Mystery",
+  "category": "Quiz",
+  "description": "Identify national flags, uncover mystery flags tile by tile, climb 100 levels and beat the daily challenge.",
+  "thumbnail": "games/flag-detective/assets/images/preview.svg",
+  "url": "games/flag-detective/index.html",
+  "entry": "index.html",
+  "dateAdded": "2026-12-22",
+  "featured": false,
+  "controls": "Tap or click to reveal tiles and choose the correct flag",
+  "supportsRestart": false,
+  "recommendedGames": [
+    "tile-match-master",
+    "water-sort",
+    "arrow-puzzle",
+    "bridge-builder-3d",
+    "block-blast"
+  ],
+  "aspectRatio": "16/9",
+  "original": true
+}

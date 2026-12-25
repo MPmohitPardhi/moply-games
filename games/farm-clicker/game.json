@@ -1,0 +1,19 @@
+{
+  "id": "farm-clicker",
+  "name": "Farm Tycoon",
+  "category": "Simulation",
+  "description": "Harvest crops, hire farmers, buy tractors and build a farming empire. Your progress is saved automatically.",
+  "thumbnail": "thumbnail.png",
+  "entry": "game.html",
+  "dateAdded": "2026-10-22",
+  "featured": false,
+  "controls": "Click or tap to harvest",
+  "supportsRestart": true,
+  "recommendedGames": [
+    "watermelon-drop",
+    "cars-drop",
+    "memory-match",
+    "puzzle",
+    "block-blast"
+  ]
+}

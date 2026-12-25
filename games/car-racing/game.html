@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Car Racing</title>
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:#171717;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;touch-action:none;user-select:none}body{display:flex;align-items:center;justify-content:center}canvas{display:block;width:min(100vw,calc(100vh*2/3));height:auto;aspect-ratio:2/3;background:#222}</style></head>
+<body><canvas id="c" width="400" height="600"></canvas>
+<script>
+// Car Racing - dodge the traffic. Arrow keys / A,D or drag/touch to steer.
+const c=document.getElementById('c'),x=c.getContext('2d'),W=400,H=600,L=50,R=350;
+let car,obs,score,speed,over,off,spawn,tx=null,keys={};
+let best=+(localStorage.getItem('pixo_car_best')||0);
+const colors=['#ef4444','#f59e0b','#10b981','#3b82f6','#ec4899','#14b8a6'];
+function reset(){car={x:200,y:500,w:36,h:64};obs=[];score=0;speed=4;over=false;off=0;spawn=0;tx=null}
+function mv(e){const r=c.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*W}
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=1;tx=null;if(over&&(e.key===' '||e.key==='Enter'))reset();if(e.key.startsWith('Arrow')||e.key===' ')e.preventDefault()});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
+c.addEventListener('pointerdown',e=>{if(over){reset();return}mv(e)});
+c.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')mv(e)});
+function carShape(cx,cy,w,h,col){x.fillStyle=col;x.beginPath();x.roundRect(cx-w/2,cy-h/2,w,h,8);x.fill();
+ x.fillStyle='rgba(0,0,0,.45)';x.fillRect(cx-w/2+5,cy-h/2+12,w-10,14);x.fillRect(cx-w/2+5,cy+h/2-22,w-10,10);}
+function update(){
+ if(over)return;
+ const sp=6;
+ if(keys.arrowleft||keys.a)car.x-=sp;if(keys.arrowright||keys.d)car.x+=sp;
+ if(tx!==null){const d=tx-car.x;car.x+=Math.max(-sp-2,Math.min(sp+2,d))}
+ car.x=Math.max(L+car.w/2+4,Math.min(R-car.w/2-4,car.x));
+ speed=4+score/400;off=(off+speed)%40;score+=speed*.05;
+ if(--spawn<=0){obs.push({x:L+30+Math.random()*(R-L-60),y:-70,w:36,h:64,c:colors[Math.random()*colors.length|0],v:speed*(.35+Math.random()*.3)});spawn=Math.max(28,80-score/20)|0}
+ for(const o of obs){o.y+=speed*.55+o.v*.5+1.5;
+  if(Math.abs(o.x-car.x)<(o.w+car.w)/2-4&&Math.abs(o.y-car.y)<(o.h+car.h)/2-4){over=true;best=Math.max(best,score|0);try{localStorage.setItem('pixo_car_best',best)}catch(e){}}}
+ obs=obs.filter(o=>o.y<H+80);
+}
+function draw(){
+ x.fillStyle='#1c1c1c';x.fillRect(0,0,W,H);
+ x.fillStyle='#2b2b2b';x.fillRect(L,0,R-L,H);
+ x.fillStyle='#8B5CF6';x.fillRect(L-6,0,6,H);x.fillRect(R,0,6,H);
+ x.fillStyle='#555';for(let i=-1;i<16;i++){x.fillRect(W/2-3,i*40+off,6,22)}
+ obs.forEach(o=>carShape(o.x,o.y,o.w,o.h,o.c));carShape(car.x,car.y,car.w,car.h,'#8B5CF6');
+ x.fillStyle='#fff';x.font='bold 20px system-ui';x.textAlign='left';x.fillText('Score '+(score|0),12,28);x.textAlign='right';x.fillText('Best '+best,W-12,28);
+ if(over){x.fillStyle='rgba(0,0,0,.7)';x.fillRect(0,0,W,H);x.fillStyle='#fff';x.textAlign='center';x.font='bold 36px system-ui';x.fillText('Crash!',W/2,H/2-20);
+  x.font='18px system-ui';x.fillText('Score '+(score|0),W/2,H/2+12);x.fillStyle='#A78BFA';x.fillText('Tap or press Space to race again',W/2,H/2+48)}
+}
+function loop(){update();draw();requestAnimationFrame(loop)}
+reset();loop();
+</script></body></html>

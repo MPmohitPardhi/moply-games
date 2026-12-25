@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#1550c0">
+<title>Ludo &amp; Snakes</title>
+<link rel="stylesheet" href="css/ludo.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= MAIN MENU ================= -->
+  <section class="screen active" id="menu" aria-label="Main menu">
+    <h1 class="logo" id="logo" aria-label="Ludo"><span>L</span><span>U</span><span>D</span><span>O</span></h1>
+    <p class="tagline" id="tagline">Classic board game &middot; 1-4 players</p>
+
+    <div class="hub" role="group" aria-label="Choose a game">
+      <button class="hub-card" data-game="ludo" aria-pressed="true">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="5" width="30" height="30" rx="8" fill="#fff" stroke="#14306e" stroke-width="3"/><circle cx="13" cy="13" r="3.2" fill="#e02d2d"/><circle cx="27" cy="13" r="3.2" fill="#27b34a"/><circle cx="20" cy="20" r="3.2" fill="#14306e"/><circle cx="13" cy="27" r="3.2" fill="#2b87f0"/><circle cx="27" cy="27" r="3.2" fill="#f2a900"/></svg>
+        Ludo
+      </button>
+      <button class="hub-card" data-game="snakes" aria-pressed="false">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="8" fill="#fff1c9" stroke="#14306e" stroke-width="3"/><path d="M12 33 L12 9 M20 33 L20 9 M12 14h8 M12 20h8 M12 26h8" stroke="#a85f17" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M30 8c-7 3 4 7-2 11s4 7-1 12" stroke="#1fae43" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="30.5" cy="8.5" r="2.4" fill="#1fae43"/></svg>
+        Snakes &amp; Ladders
+      </button>
+    </div>
+
+    <div class="mode-grid" id="modeGrid">
+      <button class="mode-btn" data-mode="online" aria-label="Play online">
+        <span class="mode-top"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="38" fill="#3aa0ff" stroke="#fff" stroke-width="5"/><path d="M26 30c8-4 14 2 12 9s-10 6-8 14 12 6 10 16c-12-3-20-12-22-24-1-6 2-12 8-15z" fill="#4ed36b"/><path d="M58 20c10 0 18 6 20 14-8 0-10 8-18 8s-8-10-2-14z M60 56c8-2 14 4 14 10-4 8-12 10-16 6s-2-14 2-16z" fill="#4ed36b"/><ellipse cx="48" cy="48" rx="16" ry="38" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.5"/><path d="M10 48h76" stroke="#fff" stroke-opacity=".5" stroke-width="2.5"/></svg></span>
+        <span class="mode-label">Play Online<span class="mode-sub">Random players</span></span>
+      </button>
+      <button class="mode-btn" data-mode="friends" aria-label="Play with friends">
+        <span class="mode-top"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="32" cy="34" r="14" fill="#ffd0a0" stroke="#fff" stroke-width="4"/><path d="M8 80c0-16 10-26 24-26s24 10 24 26z" fill="#ff6b6b" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><circle cx="66" cy="38" r="12" fill="#ffd0a0" stroke="#fff" stroke-width="4"/><path d="M42 82c0-14 10-22 24-22s24 8 24 22z" fill="#3be069" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M28 31h8M60 35h8" stroke="#14306e" stroke-width="3" stroke-linecap="round"/></svg></span>
+        <span class="mode-label">Play With Friends<span class="mode-sub">Private room code</span></span>
+      </button>
+      <button class="mode-btn" data-mode="computer" aria-label="Play against the computer">
+        <span class="mode-top"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 12v12" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="48" cy="12" r="6" fill="#ffd23f" stroke="#fff" stroke-width="3"/><rect x="16" y="24" width="64" height="52" rx="16" fill="#9aa8c4" stroke="#fff" stroke-width="5"/><rect x="24" y="34" width="48" height="30" rx="10" fill="#14306e"/><circle cx="38" cy="49" r="7" fill="#5df0ff"/><circle cx="58" cy="49" r="7" fill="#5df0ff"/><path d="M40 70h16" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="6" y="40" width="9" height="20" rx="4" fill="#ffd23f"/><rect x="81" y="40" width="9" height="20" rx="4" fill="#ffd23f"/></svg></span>
+        <span class="mode-label">Computer<span class="mode-sub">Easy &middot; Medium &middot; Hard</span></span>
+      </button>
+      <button class="mode-btn" data-mode="pass" aria-label="Pass and play">
+        <span class="mode-top"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="30" y="10" width="36" height="64" rx="8" fill="#14306e" stroke="#fff" stroke-width="5"/><rect x="35" y="20" width="26" height="40" rx="3" fill="#5cc0ff"/><circle cx="48" cy="67" r="3" fill="#fff"/><path d="M14 62c0 14 10 22 22 22" stroke="#ffd23f" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M36 84l-9-2 5-8z" fill="#ffd23f"/><path d="M82 34c0-14-10-22-22-22" stroke="#ff6b6b" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M60 12l9 2-5 8z" fill="#ff6b6b"/></svg></span>
+        <span class="mode-label">Pass N Play<span class="mode-sub">2-4 on one device</span></span>
+      </button>
+    </div>
+
+    <div class="menu-foot">
+      <button class="chip-btn" id="btnSfx" aria-label="Sound effects" aria-pressed="true" title="Sound effects">
+        <svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9v6h4l5 4V5L7 9z"/><path d="M15.5 8.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      </button>
+      <button class="chip-btn" id="btnMusic" aria-label="Music" aria-pressed="true" title="Music">
+        <svg viewBox="0 0 24 24" fill="#fff"><path d="M9 18V5l11-2v13" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3"/><circle cx="17.5" cy="16" r="3"/></svg>
+      </button>
+      <button class="chip-btn" id="btnHelp" aria-label="How to play" title="How to play">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.3a3 3 0 115 2c-1 .8-2.2 1.3-2.2 2.9"/><circle cx="12" cy="17.6" r=".6" fill="#fff"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= SETUP ================= -->
+  <section class="screen" id="setup" aria-label="Game setup">
+    <button class="btn-game small blue back" id="setupBack">&larr; Back</button>
+    <div class="card" id="setupCard"></div>
+  </section>
+
+  <!-- ================= LOBBY ================= -->
+  <section class="screen" id="lobby" aria-label="Lobby">
+    <div class="card" id="lobbyCard"></div>
+  </section>
+
+  <!-- ================= GAME ================= -->
+  <section class="screen" id="gameScreen" aria-label="Game">
+    <div class="hud">
+      <button class="chip-btn" id="hudExit" aria-label="Leave game" title="Leave game"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="grow"><div class="mode-tag" id="hudTag">Ludo</div><div class="timer" id="hudTimer">00:00</div></div>
+      <button class="chip-btn" id="hudMenu" aria-label="Pause menu" title="Pause"><svg viewBox="0 0 24 24" fill="#fff"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg></button>
+    </div>
+    <div class="banner" id="banner" aria-live="polite"></div>
+    <div class="stage" id="stage"></div>
+  </section>
+</div>
+
+<div class="modal-root" id="modalRoot" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast" role="status"></div>
+<canvas id="confetti"></canvas>
+
+<script src="js/ludo-engine.js"></script>
+<script src="js/ludo-ai.js"></script>
+<script src="js/snakes-engine.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/dice.js"></script>
+<script src="js/board-ludo.js"></script>
+<script src="js/board-snakes.js"></script>
+<script src="js/net.js"></script>
+<script src="js/online-config.js"></script>
+<script src="js/firebase-adapter.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

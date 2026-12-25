@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flag Detective – Game details</title>
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#101426;--bg2:#171D35;--card:#202944;--purple:#8B5CF6;--blue:#3B82F6;--cyan:#22D3EE;--muted:#A7B1CC;--line:rgba(167,177,204,.16)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 600px at 85% -10%,rgba(139,92,246,.25),transparent 60%),var(--bg);color:#fff;font-family:"Segoe UI",system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:16px}
+a{color:var(--cyan)}.crumbs{display:flex;gap:8px;color:var(--muted);font-size:.9rem;margin-bottom:12px}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:4px 0 12px}h2{font-size:1.2rem;margin:24px 0 10px}
+.player{position:relative;aspect-ratio:16/10;max-height:72vh;width:100%;border-radius:20px;overflow:hidden;background:#0b0f20;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 40px rgba(139,92,246,.2)}
+.player:fullscreen{max-height:none;aspect-ratio:auto;border-radius:0;border:0}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+.poster{position:absolute;inset:0;display:grid;place-items:center;background:#101426 url(assets/images/preview.svg) center/cover}
+.poster[hidden]{display:none}.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(8,10,22,.85))}
+.poster .go{position:relative;z-index:1;align-self:end;margin-bottom:8%}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 26px;border:0;border-radius:14px;font:inherit;font-weight:800;color:#fff;cursor:pointer;background:var(--card);border:1px solid var(--line)}
+.btn.primary{background:linear-gradient(135deg,#8B5CF6,#3B82F6 60%,#22D3EE);border:0;box-shadow:0 8px 24px rgba(139,92,246,.45);font-size:1.15rem;padding:14px 34px}
+.btn:hover{filter:brightness(1.12)}.btn:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.bar{display:flex;gap:10px;align-items:center;margin:12px 0;flex-wrap:wrap}.bar .sp{flex:1}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.card{background:rgba(32,41,68,.62);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.card b{display:block;margin-bottom:2px}.card span{color:var(--muted);font-size:.92rem}
+ol{padding-left:22px}ol li{margin:6px 0}.tags{display:flex;gap:6px;flex-wrap:wrap}.tags span{padding:3px 12px;border-radius:99px;background:rgba(255,255,255,.08);font-size:.8rem;color:var(--muted)}
+.sugg{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.sugg a{text-decoration:none;color:#fff}.sugg img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;display:block;background:var(--card)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../" id="home-link">Home</a><span>›</span><span>Flag Detective</span></nav>
+  <h1 id="title">Flag Detective – 3D World Flag Mystery</h1>
+  <div class="tags" id="tags"></div>
+  <div class="bar"><button class="btn primary" id="play">▶ Play Now</button><button class="btn" id="fs" aria-pressed="false">⛶ Fullscreen</button><span class="sp"></span><span style="color:var(--muted);font-size:.9rem">Esc exits fullscreen — your game keeps running.</span></div>
+  <div class="player" id="player" aria-label="Game preview area">
+    <div class="poster" id="poster"><button class="btn primary go" id="play2">▶ Play Now</button></div>
+  </div>
+
+  <h2>About the game</h2>
+  <p id="desc">Identify national flags, uncover mystery flags tile by tile, climb 100 levels across 10 regions and beat the daily challenge. Learn capitals, currencies and landmarks as you play.</p>
+
+  <h2>How to play</h2>
+  <ol>
+    <li>Pick a mode: Classic, Mystery Flag, Country → Flag, Capitals, Landmarks, Memory, Speed, Survival or the Daily Challenge.</li>
+    <li>Choose the correct answer before the timer runs out — on a keyboard press <b>1–4</b>, on touch just tap.</li>
+    <li>Fast answers and streaks earn bonus points. Wrong answers show the correct country with a short fact.</li>
+    <li>Earn up to three stars per level to unlock the next one, and collect XP, achievements and flags.</li>
+    <li>In Mystery Flag, each wrong guess reveals more of a hidden flag – fewer guesses means more points.</li>
+  </ol>
+
+  <h2>Features</h2>
+  <div class="grid">
+    <div class="card"><b>🌍 Animated 3D globe</b><span>Three.js globe with floating flags, with a low-performance fallback.</span></div>
+    <div class="card"><b>🗺️ 100 levels</b><span>10 regions, five difficulty tiers, stars and XP.</span></div>
+    <div class="card"><b>🧩 10 game modes</b><span>Classic, Mystery, Memory, Speed, Survival, Daily and more.</span></div>
+    <div class="card"><b>🏳️ 197 flags</b><span>Capitals, currencies, languages and facts for every entry.</span></div>
+    <div class="card"><b>🎧 Original audio</b><span>Synthesised music and effects with separate volume controls.</span></div>
+    <div class="card"><b>📱 Every device</b><span>Phone, tablet and desktop layouts, keyboard and touch.</span></div>
+  </div>
+
+  <div id="sugg-wrap" hidden><h2>Suggested games</h2><div class="sugg" id="sugg"></div></div>
+</div>
+<script>
+(function(){
+  var player=document.getElementById('player'),poster=document.getElementById('poster'),frame=null;
+  function launch(){
+    if(frame)return;
+    frame=document.createElement('iframe');frame.src='index.html';frame.title='Flag Detective game';frame.setAttribute('allow','fullscreen; autoplay');frame.setAttribute('allowfullscreen','');
+    player.appendChild(frame);poster.hidden=true;document.getElementById('play').textContent='▶ Playing';frame.addEventListener('load',function(){try{frame.contentWindow.focus()}catch(e){}});
+  }
+  document.getElementById('play').onclick=document.getElementById('play2').onclick=launch;
+  var fs=document.getElementById('fs');
+  function inFs(){return document.fullscreenElement||document.webkitFullscreenElement}
+  fs.onclick=function(){
+    try{
+      if(inFs()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}
+      else{launch();(player.requestFullscreen||player.webkitRequestFullscreen).call(player)}
+    }catch(e){alert('Fullscreen is not supported in this browser.')}
+  };
+  function sync(){var on=!!inFs();fs.setAttribute('aria-pressed',on);fs.textContent=on?'🗗 Exit fullscreen':'⛶ Fullscreen';if(!on&&frame){try{frame.contentWindow.focus()}catch(e){}}}
+  document.addEventListener('fullscreenchange',sync);document.addEventListener('webkitfullscreenchange',sync);
+  // game.json drives title/description/tags/suggestions
+  fetch('game.json').then(function(r){return r.json()}).then(function(j){
+    document.title=j.title+' – Game details';document.getElementById('title').textContent=j.title;if(j.description)document.getElementById('desc').textContent=j.description;
+    document.getElementById('tags').innerHTML=(j.tags||[]).map(function(t){return '<span>#'+String(t).replace(/[<>&]/g,'')+'</span>'}).join('');
+    if(j.suggested&&j.suggested.length){var s=document.getElementById('sugg');document.getElementById('sugg-wrap').hidden=false;
+      j.suggested.forEach(function(g){var a=document.createElement('a');a.href=g.url;var i=document.createElement('img');i.src=g.image||'';i.alt='';var d=document.createElement('div');d.textContent=g.title;a.appendChild(i);a.appendChild(d);s.appendChild(a)})}
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>

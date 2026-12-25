@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Snake</title>
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:#171717;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;touch-action:none;user-select:none}body{display:flex;align-items:center;justify-content:center}canvas{display:block;width:min(100vw,100vh);height:auto;aspect-ratio:1;background:#222}</style></head>
+<body><canvas id="c" width="400" height="400"></canvas>
+<script>
+// Snake - arrow keys / WASD / swipe. Eat the purple gems, avoid walls and yourself.
+const c=document.getElementById('c'),x=c.getContext('2d'),S=20,N=20;
+let snake,dir,next,food,score,over,started,best=+(localStorage.getItem('pixo_snake_best')||0),last=0;
+function reset(){snake=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];dir=next={x:1,y:0};score=0;over=false;started=false;place()}
+function place(){do{food={x:Math.random()*N|0,y:Math.random()*N|0}}while(snake.some(s=>s.x===food.x&&s.y===food.y))}
+function turn(d){if(over){reset();return}started=true;if(d.x!==-dir.x||d.y!==-dir.y)next=d}
+addEventListener('keydown',e=>{const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]}[e.key];
+ if(m){e.preventDefault();turn({x:m[0],y:m[1]})}else if(e.key===' '&&over)reset()});
+let sx,sy;c.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;if(over)reset()});
+c.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;
+ turn(Math.abs(dx)>Math.abs(dy)?{x:Math.sign(dx),y:0}:{x:0,y:Math.sign(dy)})});
+function step(){dir=next;const h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+ if(h.x<0||h.y<0||h.x>=N||h.y>=N||snake.some(s=>s.x===h.x&&s.y===h.y)){over=true;best=Math.max(best,score);try{localStorage.setItem('pixo_snake_best',best)}catch(e){}return}
+ snake.unshift(h);if(h.x===food.x&&h.y===food.y){score++;place()}else snake.pop()}
+function draw(){x.fillStyle='#222';x.fillRect(0,0,400,400);x.fillStyle='#292929';for(let i=0;i<N;i++)for(let j=0;j<N;j++)if((i+j)%2)x.fillRect(i*S,j*S,S,S);
+ x.fillStyle='#fbbf24';x.beginPath();x.arc(food.x*S+10,food.y*S+10,7,0,7);x.fill();
+ snake.forEach((s,i)=>{x.fillStyle=i?'#8B5CF6':'#C4B5FD';x.beginPath();x.roundRect(s.x*S+1,s.y*S+1,S-2,S-2,5);x.fill()});
+ x.fillStyle='#fff';x.font='bold 15px system-ui';x.textAlign='left';x.fillText('Score '+score,8,18);x.textAlign='right';x.fillText('Best '+best,392,18);
+ if(over||!started){x.fillStyle='rgba(0,0,0,.6)';x.fillRect(0,100,400,200);x.fillStyle='#fff';x.textAlign='center';x.font='bold 28px system-ui';x.fillText(over?'Game over':'Ready?',200,185);x.font='15px system-ui';x.fillStyle='#A78BFA';x.fillText(over?'Tap or press Space to restart':'Press an arrow key or swipe to start',200,220)}}
+function loop(t){if(started&&!over&&t-last>Math.max(60,130-score*3)){last=t;step()}draw();requestAnimationFrame(loop)}
+reset();requestAnimationFrame(loop);
+</script></body></html>

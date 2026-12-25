@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Space Shooter</title>
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:#171717;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;touch-action:none;user-select:none}body{display:flex;align-items:center;justify-content:center}canvas{display:block;width:min(100vw,calc(100vh*2/3));height:auto;aspect-ratio:2/3;background:#0f0d1a;cursor:none}</style></head>
+<body><canvas id="c" width="400" height="600"></canvas>
+<script>
+// Space Shooter - move with mouse / touch / arrow keys. Ship fires automatically.
+const c=document.getElementById('c'),x=c.getContext('2d'),W=400,H=600;
+let ship,bullets,enemies,stars,score,lives,over,t,keys={},tx=null,ty=null,best=+(localStorage.getItem('pixo_space_best')||0);
+stars=Array.from({length:60},()=>({x:Math.random()*W,y:Math.random()*H,s:Math.random()*2+.5}));
+function reset(){ship={x:200,y:520,inv:0};bullets=[];enemies=[];score=0;lives=3;over=false;t=0;tx=ty=null}
+function mv(e){const r=c.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*W;ty=(e.clientY-r.top)/r.height*H-(e.pointerType==='touch'?50:0)}
+c.addEventListener('pointerdown',e=>{if(over){reset();return}mv(e)});c.addEventListener('pointermove',mv);
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=1;tx=null;if(over&&e.key===' ')reset();if(e.key.startsWith('Arrow')||e.key===' ')e.preventDefault()});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
+function update(){
+ stars.forEach(s=>{s.y+=s.s;if(s.y>H){s.y=0;s.x=Math.random()*W}});
+ if(over)return;t++;
+ const sp=6;if(keys.arrowleft||keys.a)ship.x-=sp;if(keys.arrowright||keys.d)ship.x+=sp;if(keys.arrowup||keys.w)ship.y-=sp;if(keys.arrowdown||keys.s)ship.y+=sp;
+ if(tx!==null){ship.x+=(tx-ship.x)*.25;ship.y+=(ty-ship.y)*.25}
+ ship.x=Math.max(20,Math.min(W-20,ship.x));ship.y=Math.max(40,Math.min(H-30,ship.y));if(ship.inv>0)ship.inv--;
+ if(t%12===0)bullets.push({x:ship.x,y:ship.y-24});
+ if(t%Math.max(18,60-(score/8|0))===0)enemies.push({x:30+Math.random()*(W-60),y:-30,vx:(Math.random()-.5)*2,vy:1.5+Math.random()*1.5+score/300,hp:1+(score>150&&Math.random()<.3?1:0)});
+ bullets.forEach(b=>b.y-=9);enemies.forEach(e=>{e.y+=e.vy;e.x+=e.vx;if(e.x<20||e.x>W-20)e.vx*=-1});
+ for(const e of enemies)for(const b of bullets)if(!b.dead&&Math.abs(b.x-e.x)<20&&Math.abs(b.y-e.y)<20){b.dead=true;if(--e.hp<=0){e.dead=true;score+=10}}
+ for(const e of enemies)if(!e.dead&&!ship.inv&&Math.abs(e.x-ship.x)<24&&Math.abs(e.y-ship.y)<24){e.dead=true;lives--;ship.inv=90;if(lives<=0){over=true;best=Math.max(best,score);try{localStorage.setItem('pixo_space_best',best)}catch(e){}}}
+ for(const e of enemies)if(e.y>H+30&&!e.dead){e.dead=true;score=Math.max(0,score-5)}
+ bullets=bullets.filter(b=>!b.dead&&b.y>-20);enemies=enemies.filter(e=>!e.dead);
+}
+function draw(){
+ x.fillStyle='#0f0d1a';x.fillRect(0,0,W,H);x.fillStyle='#fff';stars.forEach(s=>{x.globalAlpha=s.s/3;x.fillRect(s.x,s.y,s.s,s.s)});x.globalAlpha=1;
+ x.fillStyle='#fbbf24';bullets.forEach(b=>x.fillRect(b.x-2,b.y-8,4,14));
+ enemies.forEach(e=>{x.fillStyle=e.hp>1?'#f59e0b':'#ef4444';x.beginPath();x.moveTo(e.x-18,e.y-14);x.lineTo(e.x+18,e.y-14);x.lineTo(e.x,e.y+18);x.fill();x.fillStyle='#171717';x.fillRect(e.x-8,e.y-9,5,5);x.fillRect(e.x+3,e.y-9,5,5)});
+ if(!over&&(ship.inv%10<6)){x.fillStyle='#8B5CF6';x.beginPath();x.moveTo(ship.x,ship.y-26);x.lineTo(ship.x+20,ship.y+18);x.lineTo(ship.x,ship.y+8);x.lineTo(ship.x-20,ship.y+18);x.fill();x.fillStyle='#C4B5FD';x.fillRect(ship.x-3,ship.y-8,6,12);x.fillStyle='#fb923c';x.fillRect(ship.x-4,ship.y+10,8,6+Math.random()*6)}
+ x.fillStyle='#fff';x.font='bold 18px system-ui';x.textAlign='left';x.fillText('Score '+score,12,28);x.textAlign='right';x.fillText('♥'.repeat(Math.max(0,lives))+'  Best '+best,W-12,28);
+ if(over){x.fillStyle='rgba(0,0,0,.7)';x.fillRect(0,0,W,H);x.fillStyle='#fff';x.textAlign='center';x.font='bold 34px system-ui';x.fillText('Game over',W/2,H/2-16);x.font='18px system-ui';x.fillText('Score '+score,W/2,H/2+14);x.fillStyle='#A78BFA';x.fillText('Tap or press Space to play again',W/2,H/2+48)}
+}
+function loop(){update();draw();requestAnimationFrame(loop)}
+reset();loop();
+</script></body></html>

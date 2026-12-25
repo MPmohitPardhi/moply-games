@@ -1,0 +1,17 @@
+{
+  "id": "daily-7-quiz",
+  "title": "Daily 7 Quiz",
+  "tagline": "7 questions. One daily challenge.",
+  "category": "Quiz",
+  "thumbnail": "thumbnail.png",
+  "detailPage": "index.html",
+  "gamePage": "game.html",
+  "database": "data/questions.json",
+  "dailyStart": "2026-12-19",
+  "timezone": "Asia/Kolkata",
+  "icon": "icon.png",
+  "preview": {
+    "mp4": "preview.mp4",
+    "webm": "preview.webm"
+  }
+}

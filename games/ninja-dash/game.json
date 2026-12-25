@@ -1,0 +1,19 @@
+{
+  "id": "ninja-dash",
+  "name": "Ninja Dash",
+  "category": "Action",
+  "description": "Sprint as a shadow ninja, leaping over spikes and ducking under deadly shurikens in a lightning-fast runner.",
+  "thumbnail": "thumbnail.png",
+  "entry": "game.html",
+  "dateAdded": "2026-11-14",
+  "featured": true,
+  "controls": "Space / ↑ jump, ↓ duck, or tap top/bottom",
+  "supportsRestart": true,
+  "recommendedGames": [
+    "super-hop",
+    "space-shooter",
+    "bike-racing",
+    "snake",
+    "maze-runner"
+  ]
+}

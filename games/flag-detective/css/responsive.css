@@ -1,0 +1,40 @@
+.hide-sm{display:inline-grid}
+@media (max-width:380px){.hud{gap:6px}.icon-btn{width:40px;height:40px}.pill{padding:6px 10px}.tiles{gap:8px}.path{gap:6px}}
+@media (max-width:560px){.hide-sm{display:none}.answers.flags .flag-opt{max-height:80px}}
+/* short screens / phone landscape */
+@media (max-height:560px){
+  .game{max-width:none}
+  .stage{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 20px}.stage .prompt,.stage .answers{flex:1 1 300px}.stage .timer{flex:1 1 100%;order:-1;width:100%}
+  .flag-frame{max-height:42vh}.globe-wrap{width:200px;height:200px}.ans{min-height:48px}
+  .mystery-board,.game-mystery .stage{flex-direction:column}
+}
+/* tablet */
+@media (min-width:700px){
+  #screen{padding:20px 28px 32px}
+  .tiles{grid-template-columns:repeat(4,1fr)}.mode-grid{grid-template-columns:1fr 1fr}
+  .path{grid-template-columns:repeat(10,1fr)}.stat-grid.sm{grid-template-columns:repeat(4,1fr)}
+  .game{max-width:760px}.answers,.timer,.guess-form{width:min(100%,520px)}.flag-frame{width:min(100%,440px)}
+  .modal{padding:28px}
+}
+/* desktop: two-column play area */
+@media (min-width:980px) and (min-height:640px){
+  .game{max-width:1040px}
+  .game-quiz .stage{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto auto;gap:14px 48px;align-content:center;align-items:center;justify-items:center}
+  .game-quiz .prompt{grid-column:1;grid-row:1/3;align-self:center;width:100%}.game-quiz .timer{grid-column:2;grid-row:1;align-self:end;width:100%}.game-quiz .answers{grid-column:2;grid-row:2;align-self:start;width:100%}
+  .game-quiz .flag-frame{width:min(100%,calc(54vh*1.333 + 16px))}
+  .menu{display:grid;grid-template-columns:minmax(300px,1fr) minmax(420px,1.1fr);gap:10px 40px;align-items:center;min-height:calc(100vh - 60px)}
+  .globe-wrap{width:min(40vw,520px);height:min(40vw,520px);margin:0}.menu-top{grid-column:1/3;position:static}.menu-content{margin:0}
+  .sheet-host{left:50%;right:auto;width:min(760px,100%);transform:translateX(-50%)}
+}
+@media (hover:none){.tile:hover,.mode-card:hover,.col-card:hover,.node:hover{transform:none}}
+
+
+/* quiz screen: everything in the centre */
+@media (min-width:700px) and (min-height:561px){
+  .game.game-quiz{max-width:900px}
+  .game-quiz .stage{display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:2vh}
+  .game-quiz #prompt,.game-quiz .prompt{width:100%}
+  .game-quiz .flag-frame{width:min(100%,460px,48vh)}
+  .game-quiz .timer{width:min(100%,640px)}
+  .game-quiz .answers{grid-template-columns:1fr 1fr;width:min(100%,640px)}
+}

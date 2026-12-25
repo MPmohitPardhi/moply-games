@@ -1,0 +1,19 @@
+{
+  "id": "space-shooter",
+  "name": "Space Shooter",
+  "category": "Shooting",
+  "description": "Defend the galaxy from waves of alien ships. Your ship fires automatically, so focus on dodging and positioning.",
+  "thumbnail": "thumbnail.png",
+  "entry": "game.html",
+  "dateAdded": "2026-11-05",
+  "featured": true,
+  "controls": "Mouse / touch drag / arrow keys",
+  "supportsRestart": true,
+  "recommendedGames": [
+    "ninja-dash",
+    "snake",
+    "pong",
+    "car-racing",
+    "bike-racing"
+  ]
+}

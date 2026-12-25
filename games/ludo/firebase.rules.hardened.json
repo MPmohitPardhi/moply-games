@@ -1,0 +1,50 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$code": {
+        ".validate": "$code.matches(/^[A-Z0-9]{4,8}$/)",
+        "lobby": {
+          ".read": "auth != null",
+          ".write": "auth != null && ( (!data.exists() && newData.child('host').val() === auth.uid) || (data.exists() && data.child('host').val() === auth.uid) || (data.exists() && newData.exists() && newData.child('host').val() === data.child('host').val() && newData.child('game').val() === data.child('game').val() && newData.child('max').val() === data.child('max').val() && newData.child('seed').val() === data.child('seed').val() && newData.child('public').val() === data.child('public').val()) )",
+          ".validate": "!newData.exists() || newData.hasChildren(['game', 'host', 'max', 'status', 'players'])",
+          "game": { ".validate": "newData.isString() && newData.val().length <= 24" },
+          "host": { ".validate": "newData.isString() && newData.val().length <= 64" },
+          "max": { ".validate": "newData.isNumber() && newData.val() >= 2 && newData.val() <= 4" },
+          "status": { ".validate": "newData.val() === 'waiting' || newData.val() === 'playing'" },
+          "players": {
+            "$uid": {
+              "name": { ".validate": "newData.isString() && newData.val().length <= 24" },
+              "seat": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3" },
+              "$other": { ".validate": false }
+            }
+          }
+        },
+        "presence": {
+          ".read": "auth != null",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "newData.isBoolean()"
+          }
+        },
+        "actions": {
+          ".read": "auth != null",
+          "$seq": {
+            ".write": "auth != null && !data.exists() && newData.child('u').val() === auth.uid",
+            ".validate": "newData.hasChildren(['t', 's', 'u']) && $seq.matches(/^[0-9]{6}$/) && newData.val().length < 2000"
+          }
+        }
+      }
+    },
+    "matchmaking": {
+      ".read": "auth != null",
+      "$queue": {
+        "$code": {
+          ".write": "auth != null",
+          ".validate": "newData.isNumber() || !newData.exists()"
+        }
+      }
+    }
+  }
+}

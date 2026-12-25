@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tank Warfare X | Play Free Online | Moply Games</title>
+<meta name="description" content="Play Tank Warfare X free in your browser: 3D tank battles, 6 battlefields, 60 levels.">
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#f4f7fb;color:#1c2333}
+header{background:#fff;padding:14px 24px;box-shadow:0 1px 8px #0001;display:flex;align-items:center;gap:12px}header a{font-weight:800;font-size:22px;color:#7c3aed;text-decoration:none}
+main{max-width:1000px;margin:20px auto;padding:0 16px}h1{margin:0 0 4px;font-size:30px}.tag{color:#5b6475;margin:0 0 16px}
+#stage{position:relative;aspect-ratio:16/9;background:#0f130c;border-radius:16px;overflow:hidden;box-shadow:0 8px 30px #0003}
+#stage iframe,#cover{position:absolute;inset:0;width:100%;height:100%;border:0}
+#cover{background:url(thumbnail.png) center/cover;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#cover button{font-size:22px;font-weight:800;padding:14px 44px;border:0;border-radius:40px;background:#22c55e;color:#fff;box-shadow:0 6px 0 #15803d;cursor:pointer}
+.bar{display:flex;gap:10px;margin:12px 0}.bar button{padding:9px 18px;border:0;border-radius:10px;background:#fff;font-weight:700;cursor:pointer;box-shadow:0 1px 6px #0002}
+section{background:#fff;border-radius:14px;padding:18px 22px;margin:16px 0;box-shadow:0 1px 8px #0001}h2{margin:0 0 8px;font-size:20px}
+table{border-collapse:collapse}td{padding:4px 14px 4px 0}kbd{background:#eef2f7;border:1px solid #cdd5e0;border-radius:6px;padding:2px 8px;font-weight:700}
+.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}.more a{color:inherit;text-decoration:none;font-weight:700}.more img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#dde3ee;display:block;margin-bottom:6px}
+</style></head><body>
+<header><a href="../../index.html">Moply Games</a></header>
+<main>
+<h1>Tank Warfare X</h1><p class="tag">3D tank battles · 6 battlefields · 60 levels</p>
+<div id="stage"><div id="cover"><button id="play">▶ Play</button></div></div>
+<div class="bar"><button id="fs">⛶ Fullscreen</button></div>
+<section><h2>How to play</h2><table>
+<tr><td><kbd>W</kbd> <kbd>S</kbd> / <kbd>↑</kbd> <kbd>↓</kbd></td><td>Drive forward and back</td></tr>
+<tr><td><kbd>A</kbd> <kbd>D</kbd> / <kbd>←</kbd> <kbd>→</kbd></td><td>Turn the tank</td></tr>
+<tr><td><kbd>Q</kbd> <kbd>E</kbd></td><td>Aim the turret</td></tr>
+<tr><td><kbd>Space</kbd></td><td>Fire</td></tr>
+<tr><td><kbd>Shift</kbd> / <kbd>P</kbd></td><td>Brake / pause</td></tr></table>
+<p>Click inside the game once so the keyboard works. Touch controls and mouse aiming also work.</p></section>
+<section><h2>About this game</h2><p>Pick a battlefield (urban ruins, snow, mountains, river, forest or desert), then fight through 60 levels. Use hills and rocks for cover, work with your two ally tanks, and clear survival, time attack and boss missions to earn up to three stars.</p></section>
+<section><h2>More games</h2><div class="more">
+<a href="../cars-drop/index.html"><img src="../cars-drop/thumbnail.png" alt="">Cars Drop</a>
+<a href="../water-sort/index.html"><img src="../water-sort/thumbnail.png" alt="">Water Sort</a>
+<a href="../bike-racing/index.html"><img src="../bike-racing/thumbnail.png" alt="">Bike Racing</a></div></section>
+</main>
+<script>
+const st=document.getElementById('stage');let fr=null;
+function load(){if(fr)return;fr=document.createElement('iframe');fr.src='game.html';fr.allow='fullscreen';fr.title='Tank Warfare X';st.append(fr);document.getElementById('cover').remove();fr.addEventListener('load',()=>fr.contentWindow.focus())}
+document.getElementById('cover').onclick=load;
+document.getElementById('fs').onclick=()=>{load();(st.requestFullscreen||st.webkitRequestFullscreen).call(st)};
+</script></body></html>

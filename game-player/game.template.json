@@ -1,0 +1,20 @@
+{
+  "id": "my-game",
+  "name": "My Game",
+  "category": "Puzzle",
+  "description": "Write 1-2 sentences about the game.",
+  "thumbnail": "thumbnail.png",
+  "entry": "index.html",
+  "dateAdded": "2026-12-09",
+  "featured": false,
+  "controls": "Click or tap. R to restart",
+  "supportsRestart": true,
+  "recommendedGames": ["water-sort", "puzzle"],
+  "aspectRatio": "16/9",
+  "developer": "Developer name",
+  "devices": "Desktop, Tablet, Phone",
+  "categories": ["Casual"],
+  "tags": ["puzzle", "casual"],
+  "preview": "preview.webm",
+  "previewMp4": "preview.mp4"
+}

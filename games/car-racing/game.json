@@ -1,0 +1,20 @@
+{
+  "id": "car-racing",
+  "name": "Car Racing",
+  "category": "Racing",
+  "description": "Dodge traffic at ever-increasing speed in this fast top-down highway racer. Steer with the arrow keys, A/D, or drag on touch screens and see how far you can go.",
+  "thumbnail": "thumbnail.png",
+  "entry": "game.html",
+  "dateAdded": "2026-11-10",
+  "featured": true,
+  "popularity": 9800,
+  "controls": "← → / A D to steer, or drag on touch screens",
+  "supportsRestart": true,
+  "recommendedGames": [
+    "bike-racing",
+    "cars-drop",
+    "space-shooter",
+    "ninja-dash",
+    "snake"
+  ]
+}

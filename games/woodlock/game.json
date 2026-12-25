@@ -1,0 +1,31 @@
+{
+  "id": "woodlock",
+  "name": "WOODLOCK",
+  "category": "Puzzle",
+  "description": "A wooden nuts and bolts puzzle with 100 levels, daily puzzles, challenge and endless modes. Move screws, drop the planks and clear every board on desktop, tablet or mobile.",
+  "thumbnail": "thumbnail.png",
+  "entry": "game.html",
+  "dateAdded": "2026-12-05",
+  "featured": false,
+  "controls": "Click or tap a screw, then an empty hole. U to undo, R to restart, H for a hint",
+  "supportsRestart": true,
+  "recommendedGames": [
+    "water-sort",
+    "puzzle",
+    "arrow-puzzle"
+  ],
+  "aspectRatio": "16/9",
+  "devices": "Desktop, Tablet, Phone",
+  "categories": [
+    "Nuts and Bolts",
+    "Casual"
+  ],
+  "tags": [
+    "puzzle",
+    "screws",
+    "wood",
+    "levels"
+  ],
+  "preview": "preview.webm",
+  "previewMp4": "preview.mp4"
+}

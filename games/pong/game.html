@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Pong Classic</title>
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:#171717;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;touch-action:none;user-select:none}body{display:flex;align-items:center;justify-content:center}canvas{display:block;width:min(100vw,calc(100vh*3/2));height:auto;aspect-ratio:3/2;background:#1c1c1c}</style></head>
+<body><canvas id="c" width="600" height="400"></canvas>
+<script>
+// Pong Classic - you are the left paddle. Mouse / touch / W,S or arrow keys. First to 7 wins.
+const c=document.getElementById('c'),x=c.getContext('2d'),W=600,H=400,PH=70,WIN=7;
+let p,ai,ball,ps,as,over,serve,keys={};
+function reset(){p={y:165};ai={y:165};ps=as=0;over=false;launch(1)}
+function launch(d){ball={x:W/2,y:H/2,vx:5*d,vy:(Math.random()*4-2)};serve=45}
+c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();p.y=(e.clientY-r.top)/r.height*H-PH/2});
+c.addEventListener('pointerdown',e=>{if(over)reset();else{const r=c.getBoundingClientRect();p.y=(e.clientY-r.top)/r.height*H-PH/2}});
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=1;if(e.key.startsWith('Arrow')||e.key===' ')e.preventDefault();if(over&&e.key===' ')reset()});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
+function update(){
+ if(over)return;
+ if(keys.w||keys.arrowup)p.y-=7;if(keys.s||keys.arrowdown)p.y+=7;p.y=Math.max(0,Math.min(H-PH,p.y));
+ const target=ball.y-PH/2;ai.y+=Math.max(-4.2,Math.min(4.2,(target-ai.y)*.12));ai.y=Math.max(0,Math.min(H-PH,ai.y));
+ if(serve>0){serve--;return}
+ ball.x+=ball.vx;ball.y+=ball.vy;
+ if(ball.y<8||ball.y>H-8){ball.vy*=-1;ball.y=Math.max(8,Math.min(H-8,ball.y))}
+ if(ball.vx<0&&ball.x<30&&ball.x>14&&ball.y>p.y-4&&ball.y<p.y+PH+4){ball.vx=Math.min(11,-ball.vx*1.06);ball.vy+=(ball.y-(p.y+PH/2))*.12;ball.x=30}
+ if(ball.vx>0&&ball.x>W-30&&ball.x<W-14&&ball.y>ai.y-4&&ball.y<ai.y+PH+4){ball.vx=Math.max(-11,-ball.vx*1.04);ball.vy+=(ball.y-(ai.y+PH/2))*.12;ball.x=W-30}
+ if(ball.x<-10){as++;if(as>=WIN)over=true;else launch(1)}
+ if(ball.x>W+10){ps++;if(ps>=WIN)over=true;else launch(-1)}
+}
+function draw(){
+ x.fillStyle='#1c1c1c';x.fillRect(0,0,W,H);x.fillStyle='#333';for(let y=0;y<H;y+=24)x.fillRect(W/2-2,y,4,12);
+ x.fillStyle='#8B5CF6';x.beginPath();x.roundRect(14,p.y,10,PH,5);x.fill();x.fillStyle='#A3A3A3';x.beginPath();x.roundRect(W-24,ai.y,10,PH,5);x.fill();
+ x.fillStyle='#fff';x.beginPath();x.arc(ball.x,ball.y,8,0,7);x.fill();
+ x.font='bold 44px system-ui';x.textAlign='center';x.fillStyle='#A78BFA';x.fillText(ps,W/2-60,56);x.fillStyle='#777';x.fillText(as,W/2+60,56);
+ if(over){x.fillStyle='rgba(0,0,0,.7)';x.fillRect(0,0,W,H);x.fillStyle='#fff';x.font='bold 36px system-ui';x.fillText(ps>as?'You win!':'CPU wins',W/2,H/2-8);x.font='17px system-ui';x.fillStyle='#A78BFA';x.fillText('Tap or press Space to play again',W/2,H/2+28)}
+}
+function loop(){update();draw();requestAnimationFrame(loop)}
+reset();loop();
+</script></body></html>

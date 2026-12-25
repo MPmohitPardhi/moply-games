@@ -1,0 +1,19 @@
+{
+  "id": "maze-runner",
+  "name": "Maze Runner",
+  "category": "Adventure",
+  "description": "Find the golden keys hidden in a procedurally generated maze, then race to the exit. Every level is bigger than the last.",
+  "thumbnail": "thumbnail.png",
+  "entry": "game.html",
+  "dateAdded": "2026-11-13",
+  "featured": false,
+  "controls": "Arrow keys / WASD, or swipe",
+  "supportsRestart": true,
+  "recommendedGames": [
+    "snake",
+    "ninja-dash",
+    "super-hop",
+    "arrow-puzzle",
+    "space-shooter"
+  ]
+}

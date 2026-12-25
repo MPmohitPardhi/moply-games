@@ -1,0 +1,151 @@
+{
+  "id": "super-hop",
+  "slug": "super-hop",
+  "title": "Super Hop: Kingdom Adventure",
+  "tagline": "Hop, stomp and spin across eight kingdoms.",
+  "description": "A full-length 2D platform adventure with 8 worlds, 48 levels, 8 boss battles, 7 power-ups, secret rooms and an original soundtrack. Play free in your browser on desktop, tablet or mobile.",
+  "category": "Platformer",
+  "categories": [
+    "2D Platformer",
+    "Adventure",
+    "Arcade"
+  ],
+  "tags": [
+    "platformer",
+    "adventure",
+    "arcade",
+    "jump",
+    "boss",
+    "coins",
+    "singleplayer",
+    "mobile-friendly"
+  ],
+  "version": "1.0.0",
+  "publisher": "Moply Games",
+  "entry": "game.html",
+  "detailPage": "index.html",
+  "thumbnail": "thumbnail.png",
+  "preview": {
+    "mp4": "preview.mp4",
+    "webm": "preview.webm",
+    "poster": "thumbnail.png"
+  },
+  "orientation": "landscape",
+  "aspectRatio": "16:9",
+  "resolution": {
+    "width": 1024,
+    "height": 576
+  },
+  "devices": [
+    "desktop",
+    "laptop",
+    "tablet",
+    "mobile"
+  ],
+  "players": 1,
+  "difficulty": "Easy to Hard",
+  "controls": {
+    "keyboard": {
+      "move": [
+        "ArrowLeft",
+        "ArrowRight",
+        "A",
+        "D"
+      ],
+      "jump": [
+        "Space"
+      ],
+      "run": [
+        "Shift"
+      ],
+      "special": [
+        "X"
+      ],
+      "duck": [
+        "ArrowDown",
+        "S"
+      ],
+      "climb": [
+        "ArrowUp",
+        "W"
+      ],
+      "pause": [
+        "Escape"
+      ]
+    },
+    "touch": [
+      "left",
+      "right",
+      "jump",
+      "run",
+      "special",
+      "up",
+      "down"
+    ]
+  },
+  "features": [
+    "8 worlds, 48 levels (easy, medium, difficult, bonus, secret and boss stages)",
+    "8 boss battles with multiple phases",
+    "7 power-ups: Mega Berry, Ember Bloom, Spring Boots, Swift Feather, Bubble Shield, Heart Charm, Sun Star",
+    "Hidden rooms, pipes, vines and 3 Star Coins per level",
+    "Original procedural art and music, no external assets",
+    "Auto-save progress with Continue"
+  ],
+  "technology": [
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "Canvas",
+    "Web Audio API"
+  ],
+  "storage": {
+    "type": "localStorage",
+    "key": "pixo_super_hop_v1"
+  },
+  "fullscreen": true,
+  "audio": {
+    "autoplay": false,
+    "music": true,
+    "sfx": true
+  },
+  "ageRating": "Everyone",
+  "name": "Super Hop: Kingdom Adventure",
+  "gameName": "Super Hop: Kingdom Adventure",
+  "shortDescription": "Hop, stomp and spin across eight kingdoms.",
+  "genre": "Platformer",
+  "type": "Platformer",
+  "categoryName": "Platformer",
+  "image": "thumbnail.png",
+  "thumb": "thumbnail.png",
+  "icon": "thumbnail.png",
+  "cover": "thumbnail.png",
+  "poster": "thumbnail.png",
+  "url": "index.html",
+  "link": "index.html",
+  "href": "index.html",
+  "path": "games/super-hop/",
+  "folder": "super-hop",
+  "play": "game.html",
+  "playUrl": "game.html",
+  "gameFile": "game.html",
+  "file": "game.html",
+  "main": "game.html",
+  "video": "preview.mp4",
+  "previewVideo": "preview.mp4",
+  "previewWebm": "preview.webm",
+  "previewMp4": "preview.mp4",
+  "featured": false,
+  "new": true,
+  "mobile": true,
+  "fullscreenSupported": true,
+  "recommendedGames": [
+    "ninja-dash",
+    "maze-runner",
+    "bike-racing",
+    "snake",
+    "space-shooter"
+  ],
+  "original": true,
+  "dateAdded": "2026-11-22",
+  "controlsText": "Arrow keys / WASD to move, Space to jump, Shift to run, X for special"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "arrow-puzzle",
+  "name": "Arrow Puzzle",
+  "category": "Puzzle",
+  "description": "Tap the arrows to slide them off the board. An arrow can only leave when its path is clear. 10,000 levels with hearts, hints and undo.",
+  "thumbnail": "games/arrow-puzzle/thumbnail.png",
+  "url": "games/arrow-puzzle/index.html",
+  "dateAdded": "2026-11-27",
+  "featured": true,
+  "preview": "games/arrow-puzzle/preview.webm",
+  "previewMp4": "games/arrow-puzzle/preview.mp4",
+  "controls": "Tap / click an arrow to remove it. Scroll or pinch to zoom, drag to pan.",
+  "supportsRestart": true,
+  "recommendedGames": [
+    "puzzle",
+    "water-sort",
+    "block-blast",
+    "maze-runner",
+    "memory-match"
+  ],
+  "aspectRatio": "4/3",
+  "original": true
+}

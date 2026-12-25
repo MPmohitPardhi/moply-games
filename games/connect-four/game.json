@@ -1,0 +1,19 @@
+{
+  "id": "connect-four",
+  "name": "Connect Four",
+  "category": "Strategy",
+  "description": "Drop discs and connect four in a row before your opponent does. Play against the computer or a friend.",
+  "thumbnail": "thumbnail.png",
+  "entry": "game.html",
+  "dateAdded": "2026-11-08",
+  "featured": false,
+  "controls": "Click or tap a column",
+  "supportsRestart": true,
+  "recommendedGames": [
+    "tic-tac-toe",
+    "chess-master",
+    "ludo",
+    "memory-match",
+    "puzzle"
+  ]
+}

@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bridge Builder 3D | Moply Games</title><link rel="icon" href="icon.png">
+<style>body{margin:0;background:#101426;color:#fff;font:16px/1.5 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:16px}.box{position:relative;aspect-ratio:16/10;background:#202944;border-radius:16px;overflow:hidden}.box>*{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}button,a{display:inline-block;margin:10px 8px 0 0;padding:12px 22px;border:0;border-radius:12px;background:linear-gradient(90deg,#8B5CF6,#3B82F6);color:#fff;font:700 16px system-ui;text-decoration:none;cursor:pointer}p,li{color:#A7B1CC}@media(max-width:600px){.box{aspect-ratio:9/14}}</style></head><body><main>
+<a href="../../index.html">← Home</a><h1>Bridge Builder 3D</h1>
+<div class="box" id="box"><video src="preview.webm" poster="thumbnail.png" autoplay muted loop playsinline></video></div>
+<button id="play">▶ Play Now</button><button id="full">⛶ Fullscreen</button>
+<p>Build a bridge within your budget, then watch a vehicle test it.</p>
+<h2>How to play</h2><ul><li>Pick a material and drag from a joint to build.</li><li>Lay a road across the gap and support it.</li><li>Press Test Bridge. Spend less to earn more stars.</li></ul>
+<h2>Features</h2><ul><li>30 levels and a sandbox</li><li>Road, wood, steel, cable and rope</li><li>6 backgrounds and 3D vehicle tests</li></ul>
+<h2>Suggested games</h2><a href="../../index.html">Browse more games</a></main>
+<script>
+const box=document.getElementById('box');
+function play(){if(!box.querySelector('iframe')){box.innerHTML='<iframe src="game.html" title="Bridge Builder 3D" allow="fullscreen; autoplay"></iframe>'}box.scrollIntoView()}
+document.getElementById('play').onclick=play;
+document.getElementById('full').onclick=()=>{play();box.requestFullscreen&&box.requestFullscreen()};
+</script></body></html>

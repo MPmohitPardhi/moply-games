@@ -1,0 +1,23 @@
+{
+  "id": "block-blast",
+  "name": "Block Blast",
+  "category": "Puzzle",
+  "description": "Drag and drop colorful glossy blocks onto an 8x8 board. Fill rows and columns to blast them away, build combos and beat your best score.",
+  "thumbnail": "games/block-blast/thumbnail.png",
+  "url": "games/block-blast/index.html",
+  "dateAdded": "2026-11-20",
+  "featured": true,
+  "preview": "games/block-blast/preview.webm",
+  "previewMp4": "games/block-blast/preview.mp4",
+  "controls": "Drag a block onto the board",
+  "supportsRestart": true,
+  "recommendedGames": [
+    "puzzle",
+    "water-sort",
+    "arrow-puzzle",
+    "watermelon-drop",
+    "cars-drop"
+  ],
+  "aspectRatio": "4/3",
+  "original": true
+}

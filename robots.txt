@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# robots.txt and sitemap.xml are SEO hints, NOT security protection.
+Sitemap: https://YOUR-DOMAIN/sitemap.xml

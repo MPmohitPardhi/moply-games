@@ -1,0 +1,20 @@
+{
+  "id": "puzzle",
+  "name": "2048 Puzzle",
+  "category": "Puzzle",
+  "description": "Slide and merge matching tiles to reach 2048 in this addictive number puzzle. Easy to learn, hard to master.",
+  "thumbnail": "thumbnail.png",
+  "entry": "game.html",
+  "dateAdded": "2026-10-28",
+  "featured": true,
+  "controls": "Arrow keys / WASD, or swipe",
+  "supportsRestart": true,
+  "recommendedGames": [
+    "water-sort",
+    "block-blast",
+    "arrow-puzzle",
+    "memory-match",
+    "cars-drop"
+  ],
+  "aspectRatio": "4/3"
+}

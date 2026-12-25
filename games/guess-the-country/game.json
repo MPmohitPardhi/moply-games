@@ -1,0 +1,33 @@
+{
+  "id": "guess-the-country",
+  "title": "Guess The Country",
+  "tagline": "Explore the world. Test your knowledge.",
+  "description": "Explore the world with Guess The Country! Rotate a 3D Earth, identify countries from their shape, find them on the globe, recognize flags and beat the clock, alone or in a 2-player duel.",
+  "category": "Multiplayer",
+  "tags": [
+    "geography",
+    "3d",
+    "quiz",
+    "multiplayer",
+    "timer"
+  ],
+  "entry": "game.html",
+  "game": "game.html",
+  "icon": "icon.png",
+  "thumbnail": "thumbnail.png",
+  "preview": {
+    "mp4": "preview.mp4",
+    "webm": "preview.webm"
+  },
+  "modes": [
+    "Guess",
+    "Daily",
+    "Find on globe",
+    "Flags",
+    "Duel"
+  ],
+  "controls": {
+    "desktop": "Drag to rotate, wheel to zoom, click to select",
+    "mobile": "Drag to rotate, pinch to zoom, tap to select"
+  }
+}

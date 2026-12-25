@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Cars Drop</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,Segoe UI,Arial,sans-serif;background:linear-gradient(#9fd3ff,#cfeaff);color:#25324a}
+#app{height:100%;display:flex;flex-direction:column;padding:6px;gap:6px;max-width:640px;margin:auto}
+.bar{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.logo{font-weight:900;font-size:clamp(14px,3.6vw,22px);color:#fff;text-shadow:0 2px 0 #3b82f6,0 3px 6px rgba(0,0,0,.2);white-space:nowrap}
+.box{background:#fff;border-radius:12px;padding:3px 10px;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.12);min-width:62px}
+.box small{display:block;font-size:10px;color:#7a8aa5;font-weight:700}.box b{font-size:clamp(14px,3.5vw,18px)}
+button{border:0;border-radius:12px;background:#fff;font-weight:800;color:#25324a;padding:7px 11px;font-size:clamp(12px,3vw,14px);box-shadow:0 3px 0 rgba(0,0,0,.15);cursor:pointer}
+button:active{transform:translateY(2px);box-shadow:none}.pri{background:#8b5cf6;color:#fff}
+#stage{flex:1;min-height:0;display:flex;justify-content:center;position:relative}
+canvas#c{height:100%;max-width:100%;aspect-ratio:360/560;border-radius:18px;touch-action:none;box-shadow:0 6px 20px rgba(40,80,140,.3)}
+#ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(30,50,90,.45);border-radius:18px;z-index:5}
+.panel{background:#fff;border-radius:18px;padding:16px;width:min(88%,330px);text-align:center;max-height:96%;overflow:auto}
+.panel h2{margin:0 0 8px}.panel p,.panel li{font-size:13px;line-height:1.45;text-align:left}.panel .row{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+label{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;margin:8px 0;gap:8px}
+input[type=range]{width:55%}
+</style></head><body>
+<div id="app">
+ <div class="bar"><div class="logo">🚗 Cars Drop</div>
+  <div class="box"><small>SCORE</small><b id="sc">0</b></div>
+  <div class="box"><small>BEST</small><b id="bs">0</b></div>
+  <div class="box"><small>NEXT</small><canvas id="nx" width="64" height="40" style="width:42px;height:26px"></canvas></div>
+  <button id="bSnd">🔊</button><button id="bPause">⏸</button></div>
+ <div id="stage"><canvas id="c" width="720" height="1120"></canvas><div id="ov"></div></div>
+ <div class="bar" style="justify-content:center"><button id="bRes">🔄 Restart</button><button id="bSet">⚙️ Settings</button><button id="bHelp">❓ How to Play</button></div>
+</div>
+<script>
+'use strict';
+const W=360,H=560,LINE=96,GRAV=1500;
+const R=[17,23,29,36,44,53,63,74,87,101];
+const COL=['#3b82f6','#22c55e','#fb923c','#facc15','#a855f7','#ef4444','#2563eb','#14b8a6','#ec4899','#f59e0b'];
+const NAME=['Tiny Blue','Cute Green','Small Orange','Yellow Mini','Purple Sport','Red Racer','Blue Super','Classic Teal','Luxury Pink','Giant Premium'];
+const cv=document.getElementById('c'),g=cv.getContext('2d');g.scale(2,2);
+const nx=document.getElementById('nx'),ng=nx.getContext('2d');
+const $=id=>document.getElementById(id);
+let cars=[],parts=[],pops=[],score=0,best=+localStorage.getItem('carsdrop_best')||0,aimX=W/2,cur=0,next=0,cool=0,state='start',overT=0,combo=0,comboT=0,shake=0,t0=0;
+const set=JSON.parse(localStorage.getItem('carsdrop_set')||'{"snd":true,"mus":true,"vol":0.7,"sfx":0.8}');
+$('bs').textContent=best;
+const rl=()=>Math.random()<.5?0:Math.floor(Math.random()*4);
+/* ---------- audio ---------- */
+let ac=null,mg=null;
+function initAudio(){if(ac)return;try{ac=new (window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.connect(ac.destination)}catch(e){}}
+function tone(f,d,type='sine',v=.2,sl=0,del=0,music=false){if(!ac||!set.snd)return;if(ac.state==='suspended')ac.resume();
+ const o=ac.createOscillator(),gn=ac.createGain(),s=ac.currentTime+del;o.type=type;o.frequency.setValueAtTime(f,s);if(sl)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+sl),s+d);
+ const vol=v*set.vol*(music?.5:set.sfx);gn.gain.setValueAtTime(vol,s);gn.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(gn);gn.connect(ac.destination);o.start(s);o.stop(s+d+.02)}
+const sfx={
+ click:()=>tone(660,.07,'square',.12),
+ select:()=>{tone(520,.08,'triangle',.2);tone(780,.1,'triangle',.2,0,.07)},
+ drop:()=>{tone(180,.25,'sawtooth',.1,260)},
+ hit:v=>tone(120+Math.random()*40,.08,'sine',Math.min(.3,v/900)),
+ merge:l=>{const b=330*Math.pow(1.122,l*2);tone(b,.15,'triangle',.3);tone(b*1.5,.2,'triangle',.25,0,.07);if(l>=4)tone(b*2,.25,'sine',.2,0,.14)},
+ horn:()=>{tone(420,.18,'square',.15);tone(530,.18,'square',.15,0,.0);tone(420,.25,'square',.15,0,.2);tone(530,.25,'square',.15,0,.2)},
+ rev:()=>tone(90,.5,'sawtooth',.12,380),
+ combo:n=>{for(let i=0;i<Math.min(n,5);i++)tone(500+i*140,.12,'square',.14,0,i*.07)},
+ score:()=>tone(1200,.05,'sine',.1),
+ over:()=>{[400,330,260,180].forEach((f,i)=>tone(f,.3,'sawtooth',.18,-30,i*.2))}};
+const mel=[0,2,4,7,9,7,4,2,0,4,7,12,9,7,4,2];let mi=0;
+setInterval(()=>{if(!ac||!set.mus||state!=='play')return;const n=mel[mi++%16];tone(262*Math.pow(1.0595,n),.28,'triangle',.12,0,0,true);if(mi%4===1)tone(131*Math.pow(1.0595,mel[mi%16]),.4,'sine',.1,0,0,true)},320);
+/* ---------- drawing ---------- */
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function drawCar(c,lv,x,y,r,a,sc=1,look=0){
+ c.save();c.translate(x,y);c.rotate(a);c.scale(sc*.93,sc*.93);const col=COL[lv];
+ c.fillStyle=col;c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=Math.max(1,r*.05);
+ if(lv>=5){c.fillRect(-.98*r,-.32*r,.34*r,.07*r);c.fillRect(-.9*r,-.25*r,.07*r,.2*r)}
+ rr(c,-.55*r,-.78*r,1.1*r,.85*r,.4*r);c.fill();c.stroke();
+ rr(c,-.97*r,-.12*r,1.94*r,.74*r,.3*r);c.fill();c.stroke();
+ c.fillStyle='rgba(255,255,255,.38)';rr(c,-.85*r,-.06*r,1.7*r,.17*r,.09*r);c.fill();
+ if(lv>=3){c.fillStyle='rgba(255,255,255,.7)';c.fillRect(-.9*r,.3*r,1.8*r,.07*r)}
+ if(lv>=8){c.strokeStyle='#ffd34d';c.lineWidth=r*.05;rr(c,-.93*r,-.08*r,1.86*r,.66*r,.28*r);c.stroke()}
+ c.fillStyle='#e4f4ff';c.strokeStyle='rgba(0,0,0,.3)';c.lineWidth=r*.04;rr(c,-.45*r,-.68*r,.9*r,.58*r,.28*r);c.fill();c.stroke();
+ for(const s of[-1,1]){const ex=s*.21*r,ey=-.38*r;c.fillStyle='#fff';c.beginPath();c.arc(ex,ey,.19*r,0,7);c.fill();c.stroke();
+  c.fillStyle='#1b2540';c.beginPath();c.arc(ex+look*.04*r,ey+.02*r,.1*r,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(ex+.03*r,ey-.03*r,.035*r,0,7);c.fill();
+  if(lv%3===1){c.strokeStyle='#1b2540';c.beginPath();c.moveTo(ex-.1*r,ey-.22*r);c.lineTo(ex+.1*r,ey-.26*r);c.stroke()}}
+ c.strokeStyle='#3b1d2a';c.lineWidth=r*.06;c.lineCap='round';c.beginPath();c.arc(0,.28*r,.2*r,.15*Math.PI,.85*Math.PI);c.stroke();
+ c.fillStyle='#fff6a8';c.beginPath();c.arc(.82*r,.12*r,.09*r,0,7);c.fill();c.fillStyle='#ff4d4d';c.beginPath();c.arc(-.84*r,.12*r,.07*r,0,7);c.fill();
+ for(const s of[-.58,.58]){c.fillStyle='#222';c.beginPath();c.arc(s*r,.62*r,.23*r,0,7);c.fill();c.fillStyle='#c9d3e0';c.beginPath();c.arc(s*r,.62*r,.11*r,0,7);c.fill()}
+ c.restore()}
+/* ---------- game ---------- */
+function reset(){cars=[];parts=[];pops=[];score=0;combo=0;overT=0;cool=0;cur=rl();next=rl();upd();drawNext()}
+function upd(){$('sc').textContent=score;$('bs').textContent=best}
+function drawNext(){ng.clearRect(0,0,64,40);drawCar(ng,next,32,22,13,0)}
+function addScore(n){score+=n;if(score>best){best=score;localStorage.setItem('carsdrop_best',best)}upd()}
+function drop(){if(state!=='play'||cool>0)return;const r=R[cur];const x=Math.max(r+4,Math.min(W-r-4,aimX));
+ cars.push({x,y:r+34,vx:0,vy:0,a:0,w:0,lv:cur,r,age:0,s:1,dead:0});sfx.drop();if(Math.random()<.25)sfx.rev();cur=next;next=rl();cool=.55;drawNext();sfx.select()}
+function burst(x,y,c,n){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=60+Math.random()*180;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-60,l:.6+Math.random()*.4,c:Math.random()<.3?'#fff':c,z:2+Math.random()*4})}}
+function merge(a,b){a.dead=b.dead=1;const lv=a.lv+1,x=(a.x+b.x)/2,y=(a.y+b.y)/2;
+ combo=comboT>0?combo+1:1;comboT=1.2;
+ if(lv>9){addScore(2000);burst(x,y,'#ffd34d',60);pops.push({t:'MAX! +2000',x,y,l:1.4,c:'#f59e0b'});sfx.horn();shake=10;return}
+ const n={x,y,vx:(a.vx+b.vx)/4,vy:(a.vy+b.vy)/4,a:a.a,w:(a.w+b.w)/2,lv,r:R[lv],age:0,s:.55,dead:0};cars.push(n);
+ const pts=(lv+1)*(lv+1)*3*combo;addScore(pts);burst(x,y,COL[lv],18+lv*3);shake=Math.min(8,2+lv);
+ pops.push({t:'+'+pts,x,y:y-R[lv],l:.9,c:COL[lv]});if(combo>1){pops.push({t:'COMBO x'+combo+'!',x:W/2,y:H/2-40,l:1.2,c:'#ef4444',big:1});sfx.combo(combo)}
+ sfx.merge(lv);if(lv>=5)sfx.horn();sfx.score()}
+function step(dt){
+ for(const c of cars){if(c.dead)continue;c.age+=dt;c.vy+=GRAV*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.a+=c.w*dt;c.vx*=.998;if(c.age>.8&&c.vx*c.vx+c.vy*c.vy<900){c.vx*=.85;c.w*=.85}c.vx=Math.max(-650,Math.min(650,c.vx));c.vy=Math.max(-700,Math.min(1000,c.vy));c.w*=.99;if(c.s<1)c.s=Math.min(1,c.s+dt*4);
+  if(c.y-c.r<-10){c.y=c.r-10;if(c.vy<0)c.vy=0}if(c.x-c.r<0){c.x=c.r;c.vx=c.vx<-300?-c.vx*.12:0}if(c.x+c.r>W){c.x=W-c.r;c.vx=c.vx>300?-c.vx*.12:0}
+  if(c.y+c.r>H){c.y=H-c.r;if(c.vy>120)sfx.hit(c.vy*c.r/30);if(c.vy>0)c.vy=c.vy>300?-c.vy*.12:0;c.vx*=.985;c.w+=(c.vx/c.r-c.w)*.15}}
+ for(let it=0;it<4;it++)for(let i=0;i<cars.length;i++){const p=cars[i];if(p.dead)continue;
+  for(let j=i+1;j<cars.length;j++){const q=cars[j];if(q.dead||p.dead)continue;
+   const dx=q.x-p.x,dy=q.y-p.y,rs=p.r+q.r;if(dx*dx+dy*dy>=(rs+2)*(rs+2))continue;const d=Math.sqrt(dx*dx+dy*dy)||.01,nxx=dx/d,nyy=dy/d;
+   if(p.lv===q.lv){merge(p,q);continue}
+   if(d>=rs)continue;
+   const mp=p.r*p.r,mq=q.r*q.r,ov=Math.min(rs-d,5)*.6;p.x-=nxx*ov*mq/(mp+mq);p.y-=nyy*ov*mq/(mp+mq);q.x+=nxx*ov*mp/(mp+mq);q.y+=nyy*ov*mp/(mp+mq);
+   const rvx=q.vx-p.vx,rvy=q.vy-p.vy,vn=rvx*nxx+rvy*nyy;
+   if(vn<0){const jj=-(1+(vn<-300?.12:0))*vn/(1/mp+1/mq);p.vx-=jj*nxx/mp;p.vy-=jj*nyy/mp;q.vx+=jj*nxx/mq;q.vy+=jj*nyy/mq;if(vn<-150)sfx.hit(-vn*Math.min(p.r,q.r)/30);
+    const tx=-nyy,ty=nxx,vt=rvx*tx+rvy*ty-q.w*q.r-p.w*p.r,k=.07*vt,wp=mq/(mp+mq),wq=mp/(mp+mq);p.vx+=tx*k*wp;p.vy+=ty*k*wp;q.vx-=tx*k*wq;q.vy-=ty*k*wq;p.w+=2*k*wp/p.r;q.w+=2*k*wq/q.r}}}
+ cars=cars.filter(c=>!c.dead)}
+function over(){state='over';sfx.over();showPanel(`<h2>Game Over 🚧</h2><p style="text-align:center;font-size:15px">Score: <b>${score}</b><br>Best: <b>${best}</b></p><div class="row"><button class="pri" id="pa">▶ Play Again</button></div>`);$('pa').onclick=()=>{sfx.click();start()}}
+function start(){initAudio();reset();state='play';hide()}
+function showPanel(h){const o=$('ov');o.innerHTML='<div class="panel">'+h+'</div>';o.style.display='flex'}
+function hide(){$('ov').style.display='none'}
+const HELP=`<h2>How to Play</h2><ul><li>Move your mouse / finger to aim the car.</li><li>Click or tap to drop it.</li><li>Two <b>identical</b> cars merge into a bigger one.</li><li>Chain merges for combo points!</li><li>Don't let cars pile above the dashed line.</li></ul>`;
+function help(){if(state==='play')pause();showPanel(HELP+'<div class="row"><button class="pri" id="cl">Got it</button></div>');$('cl').onclick=()=>{sfx.click();hide();if(state==='pause')resume()}}
+function pause(){if(state!=='play')return;state='pause';$('bPause').textContent='▶';showPanel('<h2>Paused ⏸</h2><div class="row"><button class="pri" id="rs">▶ Resume</button></div>');$('rs').onclick=resume}
+function resume(){if(state!=='pause')return;state='play';$('bPause').textContent='⏸';hide()}
+function settings(){if(state==='play')pause();const S=set;showPanel(`<h2>Settings</h2><label>Sound <input type=checkbox id="s1" ${S.snd?'checked':''}></label><label>Music <input type=checkbox id="s2" ${S.mus?'checked':''}></label><label>Volume <input type=range id="s3" min=0 max=1 step=.05 value="${S.vol}"></label><label>Effects <input type=range id="s4" min=0 max=1 step=.05 value="${S.sfx}"></label><div class="row"><button class="pri" id="cl">Done</button></div>`);
+ const sv=()=>localStorage.setItem('carsdrop_set',JSON.stringify(set));
+ $('s1').onchange=e=>{set.snd=e.target.checked;sv();ico()};$('s2').onchange=e=>{set.mus=e.target.checked;sv()};$('s3').oninput=e=>{set.vol=+e.target.value;sv()};$('s4').oninput=e=>{set.sfx=+e.target.value;sv()};
+ $('cl').onclick=()=>{sfx.click();hide();if(state==='pause')resume()}}
+function ico(){$('bSnd').textContent=set.snd?'🔊':'🔇'}ico();
+$('bSnd').onclick=()=>{initAudio();set.snd=!set.snd;localStorage.setItem('carsdrop_set',JSON.stringify(set));ico();sfx.click()};
+$('bPause').onclick=()=>{initAudio();sfx.click();state==='play'?pause():resume()};
+$('bRes').onclick=()=>{initAudio();sfx.click();start()};$('bSet').onclick=()=>{initAudio();sfx.click();settings()};$('bHelp').onclick=()=>{initAudio();sfx.click();help()};
+function aim(e){const r=cv.getBoundingClientRect();aimX=(e.clientX-r.left)/r.width*W}
+cv.addEventListener('pointermove',aim);cv.addEventListener('pointerdown',e=>{initAudio();aim(e)});cv.addEventListener('pointerup',e=>{aim(e);drop()});
+document.addEventListener('keydown',e=>{if(e.code==='Space')drop();if(e.code==='ArrowLeft')aimX-=14;if(e.code==='ArrowRight')aimX+=14;if(e.code==='KeyP')state==='play'?pause():resume()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+function render(){
+ g.save();if(shake>0){g.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake)}
+ const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#fff8e6');bg.addColorStop(1,'#ffeccc');g.fillStyle=bg;g.fillRect(-10,-10,W+20,H+20);
+ g.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<6;i++)g.fillRect(0,i*H/6,W,H/12);
+ g.setLineDash([8,8]);g.strokeStyle='rgba(239,68,68,.6)';g.lineWidth=2;g.beginPath();g.moveTo(0,LINE);g.lineTo(W,LINE);g.stroke();
+ const r=R[cur],x=Math.max(r+4,Math.min(W-r-4,aimX));
+ if(state==='play'){g.strokeStyle='rgba(59,130,246,.35)';g.beginPath();g.moveTo(x,34+r*2);g.lineTo(x,H);g.stroke();g.setLineDash([]);
+  if(cool<=0)drawCar(g,cur,x,r+34,r,Math.sin(performance.now()/400)*.05,1,(aimX-W/2)/W*2)}
+ g.setLineDash([]);
+ for(const c of cars)drawCar(g,c.lv,c.x,c.y,c.r,c.a,c.s<1?c.s+Math.sin(c.s*3.14)*.15:1,Math.max(-1,Math.min(1,c.vx/200)));
+ for(const p of parts){g.globalAlpha=Math.max(0,p.l);g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,p.z,0,7);g.fill()}g.globalAlpha=1;
+ g.textAlign='center';for(const p of pops){g.globalAlpha=Math.min(1,p.l);g.fillStyle=p.c;g.strokeStyle='#fff';g.lineWidth=4;g.font=`900 ${p.big?30:20}px system-ui`;const yy=p.y-(1.4-p.l)*30;g.strokeText(p.t,p.x,yy);g.fillText(p.t,p.x,yy)}g.globalAlpha=1;
+ g.restore()}
+let last=performance.now();
+function loop(now){const dt=Math.min(.033,(now-last)/1000);last=now;
+ if(state==='play'){cool-=dt;comboT-=dt;shake=Math.max(0,shake-dt*30);for(let i=0;i<8;i++)step(dt/8);
+  let danger=false;for(const c of cars)if(c.age>1.2&&c.y-c.r<LINE&&Math.abs(c.vy)<80)danger=true;overT=danger?overT+dt:0;if(overT>2)over()}
+ for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=600*dt;p.l-=dt*1.4}parts=parts.filter(p=>p.l>0);
+ for(const p of pops)p.l-=dt;pops=pops.filter(p=>p.l>0);
+ render();requestAnimationFrame(loop)}
+reset();showPanel(`<h2>🚗 Cars Drop</h2><p style="text-align:center">Merge cute cars to evolve them into the Giant Premium Supercar!</p><div class="row"><button class="pri" id="go">▶ Start Game</button></div>`);
+$('go').onclick=()=>{start();sfx.click()};
+requestAnimationFrame(loop);
+</script></body></html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow">
+<title>Bubble Blast – Rainbow Puzzle Adventure</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Bubble Blast – Rainbow Puzzle Adventure. Aim, shoot and match colorful bubbles across 100 levels in six worlds.">
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Baloo 2","Comic Sans MS","Chalkboard SE","Trebuchet MS",sans-serif;color:#30205F;background:linear-gradient(160deg,#6AB9F5,#EDE8FF) fixed;min-height:100vh}
+a{color:inherit}
+header{padding:12px 20px}header a{font-weight:800;text-decoration:none;background:#fff9;border-radius:14px;padding:8px 14px;display:inline-block}
+main{max-width:1000px;margin:0 auto;padding:8px 16px 40px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start}
+#stage{position:relative;height:min(78vh,720px);aspect-ratio:9/16;max-width:100%;background:#30205F;border-radius:22px;overflow:hidden;box-shadow:0 12px 36px rgba(48,32,95,.4)}
+#stage video,#stage iframe{width:100%;height:100%;border:0;display:block;object-fit:cover}
+#stage:fullscreen{width:100vw;height:100vh;max-height:none;border-radius:0;aspect-ratio:auto}
+#stage:-webkit-full-screen{width:100vw;height:100vh;max-height:none;border-radius:0;aspect-ratio:auto}
+#stage.pfs{position:fixed;inset:0;width:100vw;height:100dvh;max-height:none;border-radius:0;z-index:999;aspect-ratio:auto}
+#xfs{position:absolute;top:8px;right:8px;z-index:5;border:0;border-radius:50%;width:40px;height:40px;font:800 18px sans-serif;background:#000a;color:#fff;cursor:pointer}
+.btns{display:flex;gap:10px;margin-top:14px}
+.b{flex:1;border:0;border-radius:18px;padding:14px 20px;font:800 20px "Baloo 2","Comic Sans MS","Chalkboard SE",sans-serif;color:#fff;cursor:pointer;background:linear-gradient(#ff8bd0,#ff65b7);box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.b.c{background:linear-gradient(#5be3f2,#318BEF)}.b:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.info{background:#fffc;border-radius:22px;padding:20px 24px}
+h1{margin:0;font-size:44px;line-height:1}.sub{margin:2px 0 12px;font-weight:800;color:#7954E8;font-size:20px}
+h2{margin:18px 0 6px;font-size:22px}p,li{font-size:17px;line-height:1.45;font-weight:600}
+ol,ul{margin:0;padding-left:22px}
+#sug{grid-column:1/-1}#sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+#sg a{background:#fffc;border-radius:16px;overflow:hidden;text-decoration:none;font-weight:800;text-align:center;padding-bottom:8px}
+#sg img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;margin-bottom:6px}
+button:focus-visible,a:focus-visible{outline:3px solid #FFD447;outline-offset:2px}
+@media(max-width:760px){main{grid-template-columns:1fr}#stage{margin:0 auto;height:min(72vh,640px)}h1{font-size:34px}}
+</style></head><body>
+<header><a href="../../index.html">&larr; All games</a></header>
+<main>
+<section>
+ <div id="stage">
+  <video id="pv" poster="thumbnail.png" muted loop playsinline autoplay preload="auto"><source src="preview.webm" type="video/webm"><source src="preview.mp4" type="video/mp4"></video>
+  <iframe id="gf" title="Bubble Blast" allow="fullscreen; autoplay" hidden></iframe>
+  <button id="xfs" hidden aria-label="Exit full screen">&#10005;</button>
+ </div>
+ <div class="btns"><button class="b" id="play">Play Now</button><button class="b c" id="full">Fullscreen</button></div>
+</section>
+<section class="info">
+ <h1>Bubble Blast</h1><div class="sub">Rainbow Puzzle Adventure</div>
+ <p>Welcome to Bubble Blast – Rainbow Puzzle Adventure! Aim carefully, shoot colorful bubbles, match three or more bubbles of the same color, and clear exciting puzzle levels. Discover special bubbles, powerful boosters and challenging obstacles as you explore six colorful worlds.</p>
+ <h2>How to play</h2>
+ <ol><li>Aim the Bubble Cannon.</li><li>Match three or more bubbles.</li><li>Pop connected clusters.</li><li>Drop unsupported bubbles.</li><li>Complete the level objective.</li><li>Earn stars.</li><li>Unlock the next level.</li></ol>
+ <h2>Features</h2>
+ <ul><li>100 levels in six worlds, from 500 to over 10,000 bubbles</li><li>Four game modes: Classic, Puzzle Adventure, Limited Shots and Arcade</li><li>Glossy colorful bubbles</li><li>Special bubbles: rainbow, bomb, fire, stone, ice and mystery</li><li>Boosters: swap, bomb, rainbow, fire, long aim and extra shots</li><li>Daily login reward and saved progress</li><li>Smooth animations and original sound effects</li><li>Desktop and mobile controls with full screen</li></ul>
+</section>
+<section id="sug" hidden><h2>More games</h2><div id="sg"></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),st=$('#stage'),gf=$('#gf'),pv=$('#pv');
+let started=false,pseudo=false;
+function play(){if(started)return;started=true;pv.pause();pv.hidden=true;gf.hidden=false;gf.src='game.html?embed=1';$('#play').textContent='Playing...'}
+const isFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement||pseudo);
+async function enter(){if(!started)play();if(isFs())return;const f=st.requestFullscreen||st.webkitRequestFullscreen;if(f){try{await f.call(st);return}catch(e){}}pseudo=true;st.classList.add('pfs');$('#xfs').hidden=false}
+function leave(){if(pseudo){pseudo=false;st.classList.remove('pfs');$('#xfs').hidden=true;return}const x=document.exitFullscreen||document.webkitExitFullscreen;if(x)x.call(document)}
+$('#play').onclick=play;$('#full').onclick=()=>isFs()?leave():enter();$('#xfs').onclick=leave;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&pseudo)leave()});
+addEventListener('message',e=>{if(e.source!==gf.contentWindow)return;if(e.data==='bb-fs')isFs()?leave():enter();if(e.data==='bb-fs-enter')enter()});
+/* Suggested games: add the folder names of your other games here. Each folder needs game.json + thumbnail.png */
+const SUGGESTED=['bike-racing'];
+SUGGESTED.forEach(async s=>{try{const r=await fetch('../'+s+'/game.json');if(!r.ok)return;const j=await r.json();const a=document.createElement('a');a.href='../'+s+'/index.html';a.innerHTML='<img alt="" src="../'+s+'/'+(j.thumbnail||'thumbnail.png')+'"><span></span>';a.querySelector('span').textContent=j.title||j.name||s;$('#sg').appendChild(a);$('#sug').hidden=false}catch(e){}});
+</script></body></html>

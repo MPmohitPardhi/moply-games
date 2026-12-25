@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WOODLOCK – Nuts &amp; Bolts Puzzle</title>
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<main id="app">
+  <section id="play" hidden>
+    <header class="hud">
+      <button class="ic" data-act="pause" aria-label="Pause">❚❚</button>
+      <div class="title"><b id="lvlName"></b><span id="lvlInfo"></span></div>
+      <div class="coins"><i></i><span class="coinCount"></span></div>
+    </header>
+    <div id="stage"><canvas id="board" aria-label="Puzzle board"></canvas><div id="toast" role="status"></div></div>
+    <nav class="boost">
+      <button data-act="undo"><em>↶</em>Undo<small id="n-undo"></small></button>
+      <button data-act="hint"><em>✦</em>Hint<small id="n-hint"></small></button>
+      <button data-act="extra"><em>◎</em>Extra Hole<small id="n-extra"></small></button>
+      <button data-act="hammer"><em>⚒</em>Hammer<small id="n-hammer"></small></button>
+      <button data-act="restart"><em>⟳</em>Restart</button>
+    </nav>
+  </section>
+  <section id="screen"></section>
+  <div id="modal" hidden><div class="card" id="card" role="dialog" aria-modal="true"></div></div>
+</main>
+<script src="js/core.js"></script>
+<script src="js/generator.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/save.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/render.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

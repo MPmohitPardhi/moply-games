@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-root="../../" data-game-id="{{ID}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Play {{NAME}} Online Free | Moply Games</title>
+  <meta name="description" content="{{DESCRIPTION_SHORT}}">
+  <meta name="theme-color" content="#4F46E5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Play {{NAME}} Online Free | Moply Games">
+  <meta property="og:site_name" content="Moply Games">
+  <meta property="og:description" content="{{DESCRIPTION_SHORT}}">
+  <meta property="og:image" content="{{ABS_THUMB}}">
+  <link rel="icon" type="image/png" href="../../assets/images/favicon.png?v=moply">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../game-player/player.css">
+  <script type="application/ld+json">{{JSONLD}}</script>
+</head>
+<body class="page-game gp-page">
+{{HEADER}}
+{{DRAWER}}
+
+<main class="gp" id="main" style="--gp-ar: {{ASPECT_NUM}}" data-aspect="{{ASPECT}}">
+
+  <div class="gp-grid" id="gpGrid">
+  <!-- LEFT: vertical game collection (filled by game-player/player.js) -->
+  <nav class="gp-rail" id="gpRail" aria-label="More games"></nav>
+
+  <!-- CENTER: player, info bar, wide advertisement -->
+  <section class="gp-main" aria-label="{{NAME}}">
+    <div class="gp-box">
+      <div class="gp-stage" id="player">
+        <iframe id="gameFrame" src="{{ENTRY}}" title="{{NAME}} game" allow="fullscreen; gamepad; autoplay" allowfullscreen sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms allow-popups" loading="eager"></iframe>
+        <button type="button" class="gp-exit" id="exitFs" hidden aria-label="Exit fullscreen"><span data-icon="x" data-size="18"></span> Exit fullscreen</button>
+      </div>
+      <div class="gp-bar">
+        <img class="gp-bar-icon" src="../../games/{{ID}}/icon.png" onerror="this.onerror=null;this.src='../../games/{{ID}}/thumbnail.png'" alt="" width="56" height="56">
+        <div class="gp-bar-title">
+          <h1>{{NAME}}</h1>
+          <p class="gp-by"{{DEVELOPER_ATTR}}>by <span id="gpDeveloper">{{DEVELOPER}}</span></p>
+        </div>
+        <div class="gp-actions" role="group" aria-label="Game controls">
+          <button type="button" class="gp-act" data-fav="{{ID}}" data-name="{{NAME}}" aria-pressed="false" id="gameFav" title="Add to favorites"><span data-icon="heart" data-size="22"></span><span class="gp-act-l">Favorite</span></button>
+          <button type="button" class="gp-act" id="restartBtn" title="Restart game"{{RESTART_ATTR}}><span data-icon="refresh" data-size="22"></span><span class="gp-act-l">Restart</span></button>
+          <button type="button" class="gp-act is-on" id="windowedBtn" aria-pressed="true" title="Windowed mode"><span data-icon="window" data-size="22"></span><span class="gp-act-l">Windowed</span></button>
+          <button type="button" class="gp-act" id="fullscreenBtn" aria-pressed="false" title="Fullscreen"><span data-icon="fullscreen" data-size="22"></span><span class="gp-act-l">Fullscreen</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="ad-slot gp-ad gp-ad--wide" data-ad="between" data-placement="central" role="complementary" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+      <div class="ad-box"></div>
+    </div>
+  </section>
+
+  <!-- RIGHT: advertisement + mosaic of recommended games -->
+  <aside class="gp-side" aria-label="Recommended games">
+    <div class="ad-slot gp-ad gp-ad--rect" data-ad="sidebar" data-placement="sidebarTop" role="complementary" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+      <div class="ad-box"></div>
+    </div>
+    <div class="gp-mosaic" id="gpMosaic"></div>
+  </aside>
+
+  <!-- BELOW: horizontal collection -->
+  <section class="gp-strip" id="gpStrip" aria-label="More games to play"></section>
+  </div>
+
+  <div class="ad-slot gp-ad gp-ad--wide gp-ad--below" data-ad="footer" data-placement="below" role="complementary" aria-label="Advertisement">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-box"></div>
+  </div>
+
+  <!-- INFORMATION -->
+  <section class="gp-info" aria-labelledby="gp-about-h">
+    <div class="gp-info-head">
+      <img class="gp-info-icon" src="../../games/{{ID}}/icon.png" onerror="this.onerror=null;this.src='../../games/{{ID}}/thumbnail.png'" alt="{{NAME}} icon" width="110" height="110" loading="lazy">
+      <div>
+        <nav class="gp-crumbs" aria-label="Breadcrumb"><a href="../../index.html">Games</a><span aria-hidden="true">&rsaquo;</span><a href="../../index.html?cat={{CATEGORY_URL}}">{{CATEGORY}}</a></nav>
+        <h2 class="gp-info-title">{{NAME}}</h2>
+        <p class="gp-info-by"{{DEVELOPER_ATTR}}>by {{DEVELOPER}}</p>
+        <p class="gp-desc">{{DESCRIPTION}}</p>
+      </div>
+    </div>
+    <div class="gp-stats" id="gpStats" hidden></div>
+    <h2 class="gp-h" id="gp-about-h">About this game</h2>
+    <dl class="gp-rows">
+      <div class="gp-row"><dt><svg class="gp-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>Controls</dt><dd>{{CONTROLS}}</dd></div>
+      <div class="gp-row"><dt><svg class="gp-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Supported devices</dt><dd>{{DEVICES}}</dd></div>
+      {{DEVELOPER_ROW}}
+      <div class="gp-row"><dt><svg class="gp-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Genre</dt><dd>{{CATEGORY}}</dd></div>
+      {{RELEASE_ROW}}
+      <div class="gp-row"><dt><svg class="gp-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Added to Moply</dt><dd>{{DATE}}</dd></div>
+      {{UPDATED_ROW}}
+      {{RATING_ROW}}
+      {{RANK_ROW}}
+    </dl>
+    <div id="gpTagsWrap" hidden>
+      <h2 class="gp-h">Related categories</h2>
+      <div class="gp-tags" id="gpTags"></div>
+    </div>
+    <div id="gpDevWrap" hidden>
+      <h2 class="gp-h">More games by this developer</h2>
+      <div class="gp-devgames" id="gpDevGames"></div>
+    </div>
+  </section>
+  <noscript><p class="notice">JavaScript is required to play this game.</p></noscript>
+</main>
+
+{{FOOTER}}
+
+<script src="../../assets/js/config.js"></script>
+<script src="../../assets/js/common.js"></script>
+<script src="../../game-player/player-config.js"></script>
+<script src="../../game-player/recommendations.js"></script>
+<script src="../../game-player/player.js"></script>
+</body>
+</html>

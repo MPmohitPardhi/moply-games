@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Bike Racing</title>
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:#171717;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;touch-action:none;user-select:none}body{display:flex;align-items:center;justify-content:center}canvas{display:block;width:min(100vw,calc(100vh*2));height:auto;aspect-ratio:2/1;background:#222}</style></head>
+<body><canvas id="c" width="800" height="400"></canvas>
+<script>
+// Bike Racing - hold Space/Up/tap to jump; ramps launch you, barriers crash you. Collect coins!
+const c=document.getElementById('c'),x=c.getContext('2d'),W=800,H=400,G=320;
+let bike,obs,coins,dist,speed,over,t,coinCount,best=+(localStorage.getItem('pixo_bike_best')||0),hold=false;
+function reset(){bike={x:140,y:G,vy:0,air:false,rot:0};obs=[];coins=[];dist=0;speed=6;over=false;t=0;coinCount=0}
+function jump(){if(over){reset();return}if(!bike.air){bike.vy=-13.5;bike.air=true}}
+addEventListener('keydown',e=>{if(e.key===' '||e.key==='ArrowUp'||e.key==='w'){e.preventDefault();if(!e.repeat)jump()}});
+c.addEventListener('pointerdown',jump);
+function spawn(){const last=obs.length?obs[obs.length-1].x:W;if(last>W-60)return;
+ if(Math.random()<.025+speed*.0015){const ramp=Math.random()<.35;obs.push({x:W+60,w:ramp?90:34,h:ramp?40:44,ramp});
+  if(Math.random()<.6)for(let i=0;i<3;i++)coins.push({x:W+60+i*32,y:G-90-(ramp?30:0),got:false})}}
+function update(){
+ if(over)return;t++;speed=6+Math.min(8,dist/900);dist+=speed*.05;spawn();
+ bike.vy+=.7;bike.y+=bike.vy;
+ if(bike.y>=G){bike.y=G;bike.vy=0;bike.air=false;bike.rot*=.6}else bike.rot=Math.max(-.5,Math.min(.4,bike.vy*.03));
+ for(const o of obs){o.x-=speed;const bx=bike.x;
+  if(o.ramp){if(bx>o.x&&bx<o.x+o.w&&bike.y>=G-(bx-o.x)/o.w*o.h-2&&!bike.air){bike.vy=-10-speed*.4;bike.air=true}}
+  else if(bx+22>o.x&&bx-22<o.x+o.w&&bike.y>G-o.h+6){over=true}}
+ for(const k of coins){k.x-=speed;if(!k.got&&Math.abs(k.x-bike.x)<24&&Math.abs(k.y-(bike.y-24))<34){k.got=true;coinCount++}}
+ obs=obs.filter(o=>o.x>-120);coins=coins.filter(k=>k.x>-20);
+ if(over){best=Math.max(best,(dist|0)+coinCount*10);try{localStorage.setItem('pixo_bike_best',best)}catch(e){}}
+}
+function wheel(cx,cy){x.strokeStyle='#fff';x.lineWidth=4;x.beginPath();x.arc(cx,cy,13,0,7);x.stroke();x.fillStyle='#8B5CF6';x.beginPath();x.arc(cx,cy,4,0,7);x.fill()}
+function draw(){
+ x.fillStyle='#1e1b2e';x.fillRect(0,0,W,H);
+ x.fillStyle='#2a2542';for(let i=0;i<6;i++){const bx=((i*190-t*.6)%1000+1000)%1000-100;x.beginPath();x.moveTo(bx,G);x.lineTo(bx+110,G-110-(i%3)*30);x.lineTo(bx+220,G);x.fill()}
+ x.fillStyle='#2b2b2b';x.fillRect(0,G,W,H-G);x.fillStyle='#8B5CF6';x.fillRect(0,G,W,4);
+ x.fillStyle='#444';for(let i=0;i<12;i++)x.fillRect(((i*90-t*speed)%1080+1080)%1080-60,G+34,44,5);
+ for(const o of obs){if(o.ramp){x.fillStyle='#6d4fc4';x.beginPath();x.moveTo(o.x,G);x.lineTo(o.x+o.w,G);x.lineTo(o.x+o.w,G-o.h);x.fill()}
+  else{x.fillStyle='#f59e0b';x.fillRect(o.x,G-o.h,o.w,o.h);x.fillStyle='#171717';for(let i=0;i<3;i++)x.fillRect(o.x,G-o.h+6+i*14,o.w,5)}}
+ for(const k of coins)if(!k.got){x.fillStyle='#fbbf24';x.beginPath();x.arc(k.x,k.y,8,0,7);x.fill()}
+ x.save();x.translate(bike.x,bike.y);x.rotate(bike.rot);
+ wheel(-26,-13);wheel(26,-13);x.strokeStyle='#A78BFA';x.lineWidth=5;x.beginPath();x.moveTo(-26,-13);x.lineTo(-6,-30);x.lineTo(14,-30);x.lineTo(26,-13);x.moveTo(14,-30);x.lineTo(20,-42);x.stroke();
+ x.fillStyle='#fff';x.beginPath();x.arc(-4,-62,9,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=7;x.beginPath();x.moveTo(-6,-52);x.lineTo(-6,-36);x.lineTo(14,-34);x.moveTo(-4,-50);x.lineTo(18,-42);x.stroke();x.restore();
+ x.fillStyle='#fff';x.font='bold 18px system-ui';x.textAlign='left';x.fillText('Distance '+(dist|0)+' m   Coins '+coinCount,14,28);x.textAlign='right';x.fillText('Best '+best,W-14,28);
+ if(over){x.fillStyle='rgba(0,0,0,.7)';x.fillRect(0,0,W,H);x.fillStyle='#fff';x.textAlign='center';x.font='bold 38px system-ui';x.fillText('Wipe out!',W/2,H/2-14);x.font='18px system-ui';x.fillStyle='#A78BFA';x.fillText('Tap or press Space to ride again',W/2,H/2+24)}
+ else if(t<150){x.fillStyle='rgba(255,255,255,.85)';x.textAlign='center';x.font='16px system-ui';x.fillText('Tap / Space / ↑ to jump',W/2,70)}
+}
+function loop(){update();draw();requestAnimationFrame(loop)}
+reset();loop();
+</script></body></html>
